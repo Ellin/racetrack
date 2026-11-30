@@ -32,10 +32,24 @@ safetyNamespace.on('connection', (socket) => {
         // TODO: Emit 'changeRaceMode' event 
     });
     socket.on('changeRaceMode', (newMode) => {
-        if (changeRaceMode(newMode)) {
-            socket.emit('changeRaceMode', raceMode);
-            // TODO: Emit 'changeRaceMode' event to other interfaes
+        if (!changeRaceMode(newMode)) {
+            return;
         }
+        socket.emit('changeRaceMode', raceMode);
+        // TODO: Emit 'changeRaceMode' event to other interfaes
+
+        if (raceMode === RaceMode.finish) {
+            raceControlView = RaceControlView.finished;
+            socket.emit('raceFinished');
+        }
+    })
+    socket.on('endSession', () => {
+        sessions.shift(); // Remove first session
+        raceMode = RaceMode.danger;
+        // TODO: Emit 'changeRaceMode' event 
+
+        raceControlView = RaceControlView.waiting;
+        socket.emit('endSession', sessions);
     })
 })
 
@@ -45,6 +59,7 @@ function changeRaceMode(newMode) {
         console.log('error: cannot change race mode when race mode is finish');
         return false;
     }
+
     raceMode = newMode;
     return true;
 }
