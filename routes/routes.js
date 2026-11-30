@@ -18,8 +18,7 @@ router.get('/race-control', (req, res) => {
 
 // Race Flags
 router.get('/race-flags', (req, res) => {
-    // TODO: Handle route
-    console.log("/race-flags");
+    res.sendFile(path.join(publicDir, 'guest/race-flags/race-flags.html'));
 });
 
 export default router;
