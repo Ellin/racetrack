@@ -1,0 +1,14 @@
+import { Server } from 'socket.io';
+import { keys } from "../config.js" // Runs config.js, checking if access keys were set
+import { requireKey } from "../middleware/authenticate.js"
+
+export const io = new Server(); // io is the Socket.IO server, which manages ALL client connections (whereas socket represents one individual client's connection)
+
+// Namespaces
+export const safetyNamespace = io.of("/race-control");
+export const receptionistNamespace = io.of("/front-desk");
+
+// Use authentication middleware
+safetyNamespace.use(requireKey(keys.safety));
+receptionistNamespace.use(requireKey(keys.receptionist));
+
