@@ -44,6 +44,10 @@ function setSocketListeners(socket) {
     socket.on('raceFinished', () => {
         displayEndSessionView();
     })
+
+    socket.on('endSession', (sessions) => {
+        displayNextRaceData(sessions);
+    })
 }
 
 function setEventListeners() {
@@ -98,6 +102,7 @@ function hideControlViews() {
 // displayNextRaceData constructs and displays the next race view,
 // showing the upcoming race data along with a start race button.
 function displayNextRaceData(sessions) {
+    hideControlViews();
     startRaceView.classList.remove('hidden');
     startRaceView.innerHTML = '';
 
