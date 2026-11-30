@@ -38,7 +38,15 @@ function setSocketListeners(socket) {
     })
 
     socket.on('changeRaceMode', (newMode) => {
-        alert(newMode);
+        console.log(newMode);
+    })
+
+    socket.on('raceFinished', () => {
+        displayEndSessionView();
+    })
+
+    socket.on('endSession', (sessions) => {
+        displayNextRaceData(sessions);
     })
 }
 
@@ -62,6 +70,10 @@ function setEventListeners() {
     document.querySelector("#finish").addEventListener("click", () => {
         safetySocket.emit('changeRaceMode', RaceMode.finish);
     })
+
+    document.querySelector("#end-session").addEventListener("click", () => {
+        safetySocket.emit('endSession');
+    })
 }
 
 // displayControlView shows the correct race control interface view
@@ -74,8 +86,7 @@ function displayControlView(raceControlView, sessions) {
             displayRaceModeView();
             break;
         case RaceControlView.finished:
-            console.log('finished');
-            endSessionView.classList.remove('hidden');
+            displayEndSessionView();
             break;
         default:
             alert('something went wrong');
@@ -91,6 +102,7 @@ function hideControlViews() {
 // displayNextRaceData constructs and displays the next race view,
 // showing the upcoming race data along with a start race button.
 function displayNextRaceData(sessions) {
+    hideControlViews();
     startRaceView.classList.remove('hidden');
     startRaceView.innerHTML = '';
 
@@ -132,4 +144,9 @@ function displayNextRaceData(sessions) {
 function displayRaceModeView() {
     hideControlViews();
     raceModeView.classList.remove('hidden');  
+}
+
+function displayEndSessionView() {
+    hideControlViews();
+    endSessionView.classList.remove('hidden');
 }
