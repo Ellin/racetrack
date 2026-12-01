@@ -4,9 +4,12 @@ import { requireKey } from "../middleware/authenticate.js"
 
 export const io = new Server(); // io is the Socket.IO server, which manages ALL client connections (whereas socket represents one individual client's connection)
 
-// Namespaces
+// Employee namespaces
 export const safetyNamespace = io.of("/race-control");
 export const receptionistNamespace = io.of("/front-desk");
+
+// Public namespaces
+export const flagNamespace = io.of("/race-flag");
 
 // Use authentication middleware
 safetyNamespace.use(requireKey(keys.safety));

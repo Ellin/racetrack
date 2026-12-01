@@ -1,4 +1,4 @@
-import { safetyNamespace } from "./io.js";
+import { safetyNamespace, flagNamespace } from "./io.js";
 import { sessions, getRaceMode, setRaceMode, getRaceControlView, setRaceControlView } from "../state.js";
 import { RaceMode, RaceControlView } from "../shared/constants.js";
 
@@ -9,14 +9,14 @@ export function registerSafetyHandlers() {
             setRaceControlView(RaceControlView.running);
             setRaceMode(RaceMode.safe);
             socket.emit('startRace');
-            // TODO: Emit 'changeRaceMode' event 
+            flagNamespace.emit('changeRaceMode', getRaceMode());
         });
         socket.on('changeRaceMode', (newMode) => {
             if (!changeRaceMode(newMode)) {
                 return;
             }
             socket.emit('changeRaceMode', getRaceMode());
-            // TODO: Emit 'changeRaceMode' event to other interfaes
+            flagNamespace.emit('changeRaceMode', getRaceMode());
 
             if (getRaceMode() === RaceMode.finish) {
                 setRaceControlView(RaceControlView.finished);
@@ -26,7 +26,7 @@ export function registerSafetyHandlers() {
         socket.on('endSession', () => {
             sessions.shift(); // Remove first session
             setRaceMode(RaceMode.danger);
-            // TODO: Emit 'changeRaceMode' event 
+            flagNamespace.emit('changeRaceMode', getRaceMode());
 
             setRaceControlView(RaceControlView.waiting);
             socket.emit('endSession', sessions);
