@@ -13,6 +13,7 @@ io.attach(server); // Connect io to the HTTP server
 registerReceptionistHandlers();
 registerSafetyHandlers();
 
+
 // Serve static files from these folders:
 app.use(express.static('public'));
 app.use('/shared', express.static('shared'));
