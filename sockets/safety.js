@@ -1,5 +1,5 @@
 import { safetyNamespace, flagNamespace, countdownNamespace } from "./io.js";
-import { sessions, getRaceMode, setRaceMode, getRaceControlView, setRaceControlView, setEndTime, getRemainingTime } from "../state.js";
+import { sessions, getRaceMode, setRaceMode, getRaceControlView, setRaceControlView, setEndTime, getRemainingTime, isRaceRunning } from "../state.js";
 import { RaceMode, RaceControlView } from "../shared/constants.js";
 import { RACE_DURATION_MS } from "../config.js";
 
@@ -32,6 +32,9 @@ export function registerSafetyHandlers() {
 
             setRaceControlView(RaceControlView.waiting);
             socket.emit('endSession', sessions);
+
+            setEndTime(null);
+            countdownNamespace.emit('updateCountdown', getRemainingTime(), isRaceRunning());
         })
     })
 }
@@ -50,7 +53,7 @@ function changeRaceMode(newMode) {
 function startCountdown() {
     setEndTime(Date.now() + RACE_DURATION_MS);
     setTimeout(endRace, RACE_DURATION_MS);
-    countdownNamespace.emit('updateCountdown', getRemainingTime());
+    countdownNamespace.emit('updateCountdown', getRemainingTime(), isRaceRunning());
 }
 
 function endRace() {

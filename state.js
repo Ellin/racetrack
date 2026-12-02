@@ -1,4 +1,5 @@
 import { RaceControlView, RaceMode } from "./shared/constants.js";
+import { RACE_DURATION_MS } from "./config.js";
 
 export let sessions = []
 
@@ -37,11 +38,17 @@ export function getEndTime() {
 }
 
 export function getRemainingTime() {
-    const now = Date.now();
-    
-    if (endTime === null || now > endTime) {
-        return 0;
+    if (endTime === null) {
+        return RACE_DURATION_MS;
     }
 
-    return endTime - now;
+    return Math.max(0, endTime - Date.now());
+}
+
+// isRaceRunning returns true if there is an active race session.
+export function isRaceRunning() {
+    if (raceControlView === RaceControlView.waiting) {
+        return false;
+    }
+    return true;
 }
