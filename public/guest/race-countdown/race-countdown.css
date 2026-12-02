@@ -1,3 +1,7 @@
 body {
     background-color: bisque;
 }
+
+.timer {
+    font-size: 72px;
+}
