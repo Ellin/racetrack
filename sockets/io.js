@@ -10,6 +10,7 @@ export const receptionistNamespace = io.of("/front-desk");
 
 // Public namespaces
 export const flagNamespace = io.of("/race-flag");
+export const countdownNamespace = io.of("/race-countdown");
 
 // Use authentication middleware
 safetyNamespace.use(requireKey(keys.safety));

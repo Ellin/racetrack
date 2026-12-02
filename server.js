@@ -5,6 +5,7 @@ import router from './routes/routes.js';
 import { registerReceptionistHandlers } from './sockets/receptionist.js';
 import { registerSafetyHandlers } from './sockets/safety.js';
 import { registerFlagHandlers } from './sockets/flag.js';
+import { registerCountdownHandlers } from './sockets/countdown.js';
 
 const app = express();
 const server = createServer(app); // Create a Node.js HTTP server that uses the Express app to handle HTTP
@@ -14,6 +15,7 @@ io.attach(server); // Connect io to the HTTP server
 registerReceptionistHandlers();
 registerSafetyHandlers();
 registerFlagHandlers();
+registerCountdownHandlers();
 
 // Serve static files from these folders:
 app.use(express.static('public'));

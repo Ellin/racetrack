@@ -1,6 +1,7 @@
-import { safetyNamespace, flagNamespace } from "./io.js";
-import { sessions, getRaceMode, setRaceMode, getRaceControlView, setRaceControlView } from "../state.js";
+import { safetyNamespace, flagNamespace, countdownNamespace } from "./io.js";
+import { sessions, getRaceMode, setRaceMode, getRaceControlView, setRaceControlView, setEndTime, getRemainingTime, isRaceRunning } from "../state.js";
 import { RaceMode, RaceControlView } from "../shared/constants.js";
+import { RACE_DURATION_MS } from "../config.js";
 
 export function registerSafetyHandlers() {
     safetyNamespace.on('connection', (socket) => {
@@ -10,6 +11,7 @@ export function registerSafetyHandlers() {
             setRaceMode(RaceMode.safe);
             socket.emit('startRace');
             flagNamespace.emit('changeRaceMode', getRaceMode());
+            startCountdown();
         });
         socket.on('changeRaceMode', (newMode) => {
             if (!changeRaceMode(newMode)) {
@@ -30,6 +32,9 @@ export function registerSafetyHandlers() {
 
             setRaceControlView(RaceControlView.waiting);
             socket.emit('endSession', sessions);
+
+            setEndTime(null);
+            countdownNamespace.emit('updateCountdown', getRemainingTime(), isRaceRunning());
         })
     })
 }
@@ -43,4 +48,14 @@ function changeRaceMode(newMode) {
 
     setRaceMode(newMode);
     return true;
+}
+
+function startCountdown() {
+    setEndTime(Date.now() + RACE_DURATION_MS);
+    setTimeout(endRace, RACE_DURATION_MS);
+    countdownNamespace.emit('updateCountdown', getRemainingTime(), isRaceRunning());
+}
+
+function endRace() {
+    console.log("race over");
 }

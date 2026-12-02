@@ -12,3 +12,5 @@ export const keys = {
     observer: process.env.OBSERVER_KEY,
     safety: process.env.SAFETY_KEY,
 };
+
+export const RACE_DURATION_MS = process.argv.includes("--dev") ? 60_000 : 600_000 // 1 min in dev mode, 10 min otherwise
