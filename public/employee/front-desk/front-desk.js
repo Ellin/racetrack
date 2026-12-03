@@ -53,8 +53,6 @@ function saveAllChanges() {
   const session = sessions.find((session) => session.id === selectedRaceId)
   if (!session) return
 
-  // console.log("front desk", session.id)
-
   frontDeskSocket.emit("updateDrivers", ({ raceId: selectedRaceId, draft: draft }))
 }
 function createSession() {
@@ -90,11 +88,12 @@ function displaySessions() {
     editRaceButton.textContent = "Edit"
     deleteRaceButton.textContent = "Delete"
     editRaceButton.addEventListener("click", () => selectRace(session))
-    deleteRaceButton.addEventListener("click", () => {          //move this to it's own function
-      if (!confirm("Are you sure you want to delete?")) return
-      frontDeskSocket.emit("deleteSession", session.id)
-    })
+    deleteRaceButton.addEventListener("click", () => deleteRace(session))
   })
+}
+function deleteRace(session) {
+  if (!confirm("Are you sure you want to delete?")) return
+  frontDeskSocket.emit("deleteSession", session.id)
 }
 
 function selectRace(newRace) {
@@ -131,7 +130,6 @@ function displayRaceDetail() {
     deleteDriverButton.addEventListener("click", () => deleteDriver(session.id, driver))
   })
   draft = assignedDrivers
-  // console.log("draft-->", draft)
 }
 
 function editDriver(driver) {

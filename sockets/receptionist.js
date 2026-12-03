@@ -48,7 +48,6 @@ export function registerReceptionistHandlers() {
 
 
         receptionistSocket.on("updateDrivers", ({ raceId, draft }) => {
-            // console.log("draft-->>", draft)
             const race = sessions.find((session) => session.id === raceId)
             if (!race) return
             const duplicateCarId = getDuplicate(draft, "carId")
@@ -60,14 +59,6 @@ export function registerReceptionistHandlers() {
             }
 
             const drivers = []
-            // for (let carId = 1; carId <= maxDriversPerSession; carId++) {
-            //     const driver = new Driver(carId)
-            //     const edited = draft.find((d) => Number(d.carId) === carId)
-            //     if (edited) {
-            //         driver.add(edited.name)
-            //     }
-            //     drivers.push(driver)
-            // }
 
             for (let carId = 1; carId <= maxDriversPerSession; carId++) {
                 const driver = new Driver(carId)
@@ -78,9 +69,6 @@ export function registerReceptionistHandlers() {
                 drivers[index].add(edited.name)
             })
             race.drivers = drivers
-            console.log(sessions[0])
-            // console.log("race Id--", raceId)
-
             receptionistSocket.emit("updateSessions", sessions)
 
         })
