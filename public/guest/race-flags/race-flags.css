@@ -1,0 +1,22 @@
+:root {
+    --safe-mode-color: rgb(59, 221, 0);
+    --hazard-mode-color: rgb(255, 238, 0);
+    --danger-mode-color: red;
+    --finish-mode-color: black; /* TODO: Change to checkboard pattern*/
+}
+
+[data-race-mode="safe"] {
+    background-color: var(--safe-mode-color);
+}
+
+[data-race-mode="hazard"] {
+    background-color: var(--hazard-mode-color);
+}
+
+[data-race-mode="danger"] {
+    background-color: var(--danger-mode-color);
+}
+
+[data-race-mode="finish"] {
+    background-color: var(--finish-mode-color);
+}
