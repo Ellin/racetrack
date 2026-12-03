@@ -2,19 +2,15 @@ import { receptionistNamespace } from "./io.js";
 import { sessions, Driver } from "../state.js";
 
 let raceId = 1
-let carId = 1
 const maxDriversPerSession = 8
 export function registerReceptionistHandlers() {
     receptionistNamespace.on("connection", (receptionistSocket) => {
         receptionistSocket.emit("updateSessions", sessions)
         receptionistSocket.on("sessionCreate", () => {
-            const newRace = { id: raceId, drivers: [] }
-            for (carId = 1; carId <= maxDriversPerSession; carId++) {
-                newRace.drivers.push(new Driver(carId))
-            }
+            const drivers = createEmptyDrivers()
+            const newRace = { id: raceId, drivers: drivers }
             sessions.push(newRace)
             raceId++
-            carId = 1
             receptionistSocket.emit("updateSessions", sessions)
         })
         receptionistSocket.on("deleteSession", (raceId) => {
@@ -58,12 +54,8 @@ export function registerReceptionistHandlers() {
                 return
             }
 
-            const drivers = []
+            const drivers = createEmptyDrivers()
 
-            for (let carId = 1; carId <= maxDriversPerSession; carId++) {
-                const driver = new Driver(carId)
-                drivers.push(driver)
-            }
             draft.forEach((edited) => {
                 const index = Number(edited.carId) - 1
                 drivers[index].add(edited.name)
@@ -73,6 +65,16 @@ export function registerReceptionistHandlers() {
 
         })
     })
+}
+
+function createEmptyDrivers() {
+    const drivers = []
+
+    for (let carId = 1; carId <= maxDriversPerSession; carId++) {
+        const driver = new Driver(carId)
+        drivers.push(driver)
+    }
+    return drivers
 }
 
 function getDuplicate(arr, key) {
