@@ -17,6 +17,7 @@ registerSafetyHandlers();
 registerFlagHandlers();
 registerCountdownHandlers();
 
+
 // Serve static files from these folders:
 app.use(express.static('public'));
 app.use('/shared', express.static('shared'));

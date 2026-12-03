@@ -13,40 +13,30 @@
 <body>
   <div class="front-desk-view hidden">
     <div>
-      <h2>Drivers Name</h2>
-      <input type="text" id="driver-name" placeholder="Enter driver name">
-      <button id="save-driver">Save Driver</button>
-      <h3>Available Drivers</h3>
-      <div id="driver-list"></div>
-    </div>
-
-    <div>
       <h1> Upcoming races</h1>
       <button id="create-race">Create a race</button>
       <div id="race-list"></div>
-      <h2>Selected race</h2>
+      <h2>Editing Race</h2>
       <div id="selected-race">
         <h3 id="selected-race-name">Nothing selected</h3>
-
-        <button id="edit-race">Edit race</button>
-        <button id="delete-race">Delete race</button>
-
-        <div id="edit-race-form" hidden>
-          <select id="choose-driver">
-            <option value="">Choose a driver</option>
-          </select>
-          <select id="choose-car">
-            <option value="">Choose a Car</option>
-          </select>
-          <button id="add-to-race">Add to Race</button>
-        </div>
-        <h3>Drivers</h3>
         <div id="race-drivers"></div>
-
+        <p class="no-drivers-msg hidden">No drivers assigned yet</p>
+        <button id="add-new-driver"> Add new Driver</button>
+        <button id="save-race-drivers" type="button">Save all changes</button>
       </div>
-
     </div>
+  </div>
+  <dialog id="edit-race-form">
+    <input type="text" id="driver-name" placeholder="Enter driver name">
+    <button id="add-to-race">Add to Race</button>
+  </dialog>
+  <dialog id="edit-driver-dialog">
+    <label for="edit-driver-name">Driver name</label>
+    <input type="text" id="edit-driver-name">
+    <label for="edit-driver-car">Car Number</label>
+    <input type="text" id="edit-driver-car">
+    <button id="save-driver-edit">Save</button>
+  </dialog>
 </body>
-</div>
 
 </html>
