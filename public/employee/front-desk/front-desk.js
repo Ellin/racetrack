@@ -21,7 +21,11 @@ function setSocketListeners(socket) {
   socket.on('updateSessions', (updatedSessions) => {
     sessions = updatedSessions
     displaySessions()
+    saveAllChangesButton.classList.add("hidden")
     displayRaceDetail()
+  })
+  socket.on('frontDeskError', (errorMessage) => {
+    alert(errorMessage)
   })
 }
 
@@ -38,7 +42,6 @@ const editRaceForm = document.querySelector("#edit-race-form")
 const addToRace = document.querySelector("#add-to-race")
 const raceDrivers = document.querySelector("#race-drivers")
 const saveAllChangesButton = document.querySelector("#save-race-drivers")
-
 setUpEventListeners()
 
 function setUpEventListeners() {
@@ -64,6 +67,7 @@ function addDriverDetailToSession() {
 
   frontDeskSocket.emit("addDriver", { raceId: selectedRaceId, name: name, })
   driverName.value = ""
+  editRaceForm.close()
 }
 
 function addDriver() {
@@ -107,7 +111,7 @@ function displayRaceDetail() {
 
   const session = sessions.find((session) => session.id === selectedRaceId)
   const emptyMessage = document.querySelector(".no-drivers-msg")
-
+  // saveAllChanges.classList.add("hidden")
   if (!session) {
     selectedRaceId = 0
     selectedRace.textContent = "Nothing selected"
@@ -126,13 +130,13 @@ function displayRaceDetail() {
     deleteDriverButton.textContent = "Delete"
     row.append(editDriverButton, deleteDriverButton)
     raceDrivers.appendChild(row)
-    editDriverButton.addEventListener("click", () => editDriver(driver))
+    editDriverButton.addEventListener("click", () => editDriver(driver, session))
     deleteDriverButton.addEventListener("click", () => deleteDriver(session.id, driver))
   })
   draft = assignedDrivers
 }
 
-function editDriver(driver) {
+function editDriver(driver, session) {
   const dialog = document.querySelector("#edit-driver-dialog")
   const nameInput = document.querySelector("#edit-driver-name")
   const carInput = document.querySelector("#edit-driver-car")
@@ -148,7 +152,9 @@ function editDriver(driver) {
       alert("Invalid Car number")
       return
     }
+    saveAllChangesButton.classList.remove("hidden")
     dialog.close()
+
     displayRaceDetail()
   }
   dialog.showModal()
