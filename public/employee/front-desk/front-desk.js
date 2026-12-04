@@ -130,13 +130,13 @@ function displayRaceDetail() {
     deleteDriverButton.textContent = "Delete"
     row.append(editDriverButton, deleteDriverButton)
     raceDrivers.appendChild(row)
-    editDriverButton.addEventListener("click", () => editDriver(driver, session))
+    editDriverButton.addEventListener("click", () => editDriver(driver))
     deleteDriverButton.addEventListener("click", () => deleteDriver(session.id, driver))
   })
   draft = assignedDrivers
 }
 
-function editDriver(driver, session) {
+function editDriver(driver) {
   const dialog = document.querySelector("#edit-driver-dialog")
   const nameInput = document.querySelector("#edit-driver-name")
   const carInput = document.querySelector("#edit-driver-car")
@@ -144,17 +144,25 @@ function editDriver(driver, session) {
 
   nameInput.value = driver.name
   carInput.value = driver.carId
-
   saveButton.onclick = () => {
-    driver.name = nameInput.value.trim()
-    driver.carId = Number(carInput.value.trim())
-    if (!(driver.carId > 0 && driver.carId < 9)) {
-      alert("Invalid Car number")
+    const name = nameInput.value.trim()
+    const carId = Number(carInput.value)
+
+    if (name === "") {
+      alert("Enter a driver name.")
       return
     }
+
+    if (!Number.isInteger(carId) || carId < 1 || carId > 8) {
+      alert("Enter a whole car number from 1 to 8.")
+      return
+    }
+
+    driver.name = name
+    driver.carId = carId
+
     saveAllChangesButton.classList.remove("hidden")
     dialog.close()
-
     displayRaceDetail()
   }
   dialog.showModal()
