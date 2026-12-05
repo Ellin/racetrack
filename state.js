@@ -5,6 +5,7 @@ export let sessions = []
 
 
 // Current race state
+let currentSession = null;
 let raceMode = RaceMode.danger;
 let endTime = null;
 
@@ -14,6 +15,18 @@ let raceControlView = RaceControlView.waiting;
 
 
 // Getters and setters
+export function startNextSession() {
+    currentSession = sessions.shift() ?? null;
+}
+
+export function endSession() {
+    currentSession = null;
+}
+
+export function getCurrentSession() {
+    return currentSession;
+}
+
 export function getRaceMode() {
     return raceMode;
 }
@@ -54,6 +67,3 @@ export function isRaceRunning() {
     return true;
 }
 
-export function getCurrentSession() {
-    return sessions[0]; // Returns undefined if there are no sessions
-}
