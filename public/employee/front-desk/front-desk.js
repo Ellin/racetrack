@@ -21,7 +21,11 @@ function setSocketListeners(socket) {
   socket.on('updateSessions', (updatedSessions) => {
     sessions = updatedSessions
     displaySessions()
+    saveAllChangesButton.classList.add("hidden")
     displayRaceDetail()
+  })
+  socket.on('frontDeskError', (errorMessage) => {
+    alert(errorMessage)
   })
 }
 
@@ -38,7 +42,6 @@ const editRaceForm = document.querySelector("#edit-race-form")
 const addToRace = document.querySelector("#add-to-race")
 const raceDrivers = document.querySelector("#race-drivers")
 const saveAllChangesButton = document.querySelector("#save-race-drivers")
-
 setUpEventListeners()
 
 function setUpEventListeners() {
@@ -64,6 +67,7 @@ function addDriverDetailToSession() {
 
   frontDeskSocket.emit("addDriver", { raceId: selectedRaceId, name: name, })
   driverName.value = ""
+  editRaceForm.close()
 }
 
 function addDriver() {
@@ -107,7 +111,7 @@ function displayRaceDetail() {
 
   const session = sessions.find((session) => session.id === selectedRaceId)
   const emptyMessage = document.querySelector(".no-drivers-msg")
-
+  // saveAllChanges.classList.add("hidden")
   if (!session) {
     selectedRaceId = 0
     selectedRace.textContent = "Nothing selected"
@@ -140,14 +144,24 @@ function editDriver(driver) {
 
   nameInput.value = driver.name
   carInput.value = driver.carId
-
   saveButton.onclick = () => {
-    driver.name = nameInput.value.trim()
-    driver.carId = Number(carInput.value.trim())
-    if (!(driver.carId > 0 && driver.carId < 9)) {
-      alert("Invalid Car number")
+    const name = nameInput.value.trim()
+    const carId = Number(carInput.value)
+
+    if (name === "") {
+      alert("Enter a driver name.")
       return
     }
+
+    if (!Number.isInteger(carId) || carId < 1 || carId > 8) {
+      alert("Enter a whole car number from 1 to 8.")
+      return
+    }
+
+    driver.name = name
+    driver.carId = carId
+
+    saveAllChangesButton.classList.remove("hidden")
     dialog.close()
     displayRaceDetail()
   }
@@ -155,5 +169,6 @@ function editDriver(driver) {
 }
 
 function deleteDriver(sessionId, driver) {
+  if (!confirm("Are sure you want to delete?")) return
   frontDeskSocket.emit("deleteDriver", { raceId: sessionId, name: driver.name })
 }
