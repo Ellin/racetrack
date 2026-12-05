@@ -113,7 +113,7 @@ function displayNextRaceData(sessions) {
 
     const session = sessions[0];
     const raceId = session.id; 
-    const drivers = [["Mike", 1], ["Tom", 2], ["Emily", 3]] // TODO: Get from session.drivers
+    const drivers = session.drivers; 
 
     console.log(raceId, drivers);
 
@@ -130,11 +130,11 @@ function displayNextRaceData(sessions) {
         sessionTable.appendChild(row);
 
         const driverCell = document.createElement("td");
-        driverCell.textContent = driver[0]; // TODO: Use real driver object
+        driverCell.textContent = driver.name; 
         row.appendChild(driverCell);
 
         const carCell = document.createElement("td");
-        carCell.textContent = driver[1]; // TODO: Use real driver object
+        carCell.textContent = driver.carId;
         row.appendChild(carCell)
     });
 
