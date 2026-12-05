@@ -3,6 +3,9 @@ const observerSocket = io("/lap-line-tracker", { autoConnect: false });
 setSocketListeners(observerSocket);
 setupKeyForm(observerSocket);
 
+// HTML Elements
+const controlsDiv = document.body.querySelector('.controls');
+
 function setSocketListeners(socket) {
     socket.on('connect', () => {
         alert("connected");
@@ -11,5 +14,27 @@ function setSocketListeners(socket) {
 
     socket.on('connect_error', (err) => {
         console.log(err.message); // TO DO: Show user friendly error
+    })
+
+    socket.on('raceRunning', (drivers) => {
+        showControls(drivers);
+    })
+}
+
+// showControls takes an array of the cars in the race and
+// renders lap tracking buttons for each car.
+function showControls(drivers) {
+    controlsDiv.classList.remove('hidden');
+    controlsDiv.innerHTML = ""; // If connection is lost without a page refresh, don't want duplicate rendering
+
+    drivers.forEach((driver) => {
+        const button = document.createElement("button");
+        button.id = driver.carId;
+        button.textContent = driver.carId;
+        button.classList.add("lap-btn");
+        if (!driver.name) {
+            button.disabled = true;
+        }
+        controlsDiv.appendChild(button);
     })
 }
