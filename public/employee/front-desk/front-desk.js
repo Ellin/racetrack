@@ -169,5 +169,6 @@ function editDriver(driver) {
 }
 
 function deleteDriver(sessionId, driver) {
+  if (!confirm("Are sure you want to delete?")) return
   frontDeskSocket.emit("deleteDriver", { raceId: sessionId, name: driver.name })
 }
