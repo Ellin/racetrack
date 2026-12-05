@@ -7,6 +7,7 @@ export const io = new Server(); // io is the Socket.IO server, which manages ALL
 // Employee namespaces
 export const safetyNamespace = io.of("/race-control");
 export const receptionistNamespace = io.of("/front-desk");
+export const observerNamespace = io.of("/lap-line-tracker");
 
 // Public namespaces
 export const flagNamespace = io.of("/race-flag");
@@ -15,4 +16,4 @@ export const countdownNamespace = io.of("/race-countdown");
 // Use authentication middleware
 safetyNamespace.use(requireKey(keys.safety));
 receptionistNamespace.use(requireKey(keys.receptionist));
-
+observerNamespace.use(requireKey(keys.observer));
