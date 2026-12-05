@@ -1,5 +1,6 @@
 import { receptionistNamespace } from "./io.js";
-import { sessions, Driver } from "../state.js";
+import { sessions } from "../state.js";
+import { Driver } from "../driver.js";
 
 let raceId = 1
 const maxDriversPerSession = 8
@@ -22,20 +23,29 @@ export function registerReceptionistHandlers() {
         })
         receptionistSocket.on("addDriver", ({ raceId, name }) => {
             const race = sessions.find((session) => session.id === raceId)
-
+            if (!race) {
+                receptionistSocket.emit("frontDeskError", "This race doesn't exists")
+                return
+            }
             const trimmedName = name.trim()
             if (!trimmedName || driverNameExists(race.drivers, trimmedName)) {
-                console.log("driver already assigned")
+                receptionistSocket.emit("frontDeskError", ("Driver names and car number should be unique!"))
                 return
             }
 
             const emptyNameSlot = race.drivers.find((driver) => driver.name === "")
-            if (!emptyNameSlot || !emptyNameSlot.add(trimmedName)) return
+            if (!emptyNameSlot || !emptyNameSlot.add(trimmedName)) {
+                receptionistSocket.emit("frontDeskError", ("All cars already assigned"))
+                return
+            }
             receptionistSocket.emit("updateSessions", sessions)
         })
         receptionistSocket.on("deleteDriver", ({ raceId, name }) => {
             const race = sessions.find((session) => session.id === raceId)
-
+            if (!race) {
+                receptionistSocket.emit("frontDeskError", "This race doesn't exists")
+                return
+            }
             const index = race.drivers.findIndex((driver) => driver.name === name)
             if (index === -1 || race.drivers[index].name === "") return
             race.drivers[index].deleteDriver()
@@ -45,12 +55,15 @@ export function registerReceptionistHandlers() {
 
         receptionistSocket.on("updateDrivers", ({ raceId, draft }) => {
             const race = sessions.find((session) => session.id === raceId)
-            if (!race) return
+            if (!race) {
+                receptionistSocket.emit("frontDeskError", "This race doesn't exists")
+                return
+            }
             const duplicateCarId = getDuplicate(draft, "carId")
             const duplicateName = getDuplicate(draft, "name")
 
             if (duplicateCarId.length > 0 || duplicateName.length > 0) {
-                console.log("duplicate found")
+                receptionistSocket.emit("frontDeskError", ("Driver names and car number should be unique!"))
                 return
             }
 
