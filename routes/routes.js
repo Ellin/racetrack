@@ -16,6 +16,11 @@ router.get('/race-control', (req, res) => {
     res.sendFile(path.join(publicDir, 'employee/race-control/start-race.html'));
 });
 
+// Lap-line Tracker
+router.get('/lap-line-tracker', (req, res) => {
+    res.sendFile(path.join(publicDir, 'employee/lap-line-tracker/lap.html'));
+})
+
 // Race Flags
 router.get('/race-flags', (req, res) => {
     res.sendFile(path.join(publicDir, 'guest/race-flags/race-flags.html'));
