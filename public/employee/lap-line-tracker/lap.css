@@ -1,0 +1,14 @@
+.hidden {
+    display: none;
+}
+
+.lap-btn {
+    background-color: pink;
+    width: 300px;
+    aspect-ratio: 1;
+    font-size: 46px;
+}
+
+.lap-btn:disabled {
+    background-color: grey;
+}

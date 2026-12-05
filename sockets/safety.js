@@ -1,5 +1,5 @@
-import { safetyNamespace, flagNamespace, countdownNamespace } from "./io.js";
-import { sessions, getRaceMode, setRaceMode, getRaceControlView, setRaceControlView, setEndTime, getRemainingTime, isRaceRunning } from "../state.js";
+import { safetyNamespace, flagNamespace, countdownNamespace, observerNamespace } from "./io.js";
+import { sessions, startNextSession, endSession, getRaceMode, setRaceMode, getRaceControlView, setRaceControlView, setEndTime, getRemainingTime, isRaceRunning, getCurrentSession} from "../state.js";
 import { RaceMode, RaceControlView } from "../shared/constants.js";
 import { RACE_DURATION_MS } from "../config.js";
 
@@ -9,8 +9,10 @@ export function registerSafetyHandlers() {
         socket.on('startRace', () => {
             setRaceControlView(RaceControlView.running);
             setRaceMode(RaceMode.safe);
+            startNextSession();
             socket.emit('startRace');
             flagNamespace.emit('changeRaceMode', getRaceMode());
+            observerNamespace.emit('raceRunning', getCurrentSession()?.drivers);
             startCountdown();
         });
         socket.on('changeRaceMode', (newMode) => {
@@ -26,9 +28,10 @@ export function registerSafetyHandlers() {
             }
         })
         socket.on('endSession', () => {
-            sessions.shift(); // Remove first session
+            endSession();
             setRaceMode(RaceMode.danger);
             flagNamespace.emit('changeRaceMode', getRaceMode());
+            observerNamespace.emit('sessionEnded');
 
             setRaceControlView(RaceControlView.waiting);
             socket.emit('endSession', sessions);
