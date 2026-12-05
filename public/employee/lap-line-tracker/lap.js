@@ -6,6 +6,8 @@ setupKeyForm(observerSocket);
 // HTML Elements
 const controlsDiv = document.body.querySelector('.controls');
 
+setEventListeners();
+
 function setSocketListeners(socket) {
     socket.on('connect', () => {
         alert("connected");
@@ -41,5 +43,14 @@ function showControls(drivers) {
             button.disabled = true;
         }
         controlsDiv.appendChild(button);
+    })
+}
+
+function setEventListeners() {
+    controlsDiv.addEventListener("click", (e) => {
+        const button = e.target.closest(".lap-btn");
+        if (button) {
+            observerSocket.emit('lap', button.id); // Send car number
+        }
     })
 }
