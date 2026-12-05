@@ -31,4 +31,8 @@ router.get('/race-countdown', (req, res) => {
     res.sendFile(path.join(publicDir, 'guest/race-countdown/race-countdown.html'));
 })
 
+router.get('/next-race', (req, res) => {
+    res.sendFile(path.join(publicDir, 'guest/next-race/next-race.html'));
+})
+
 export default router;

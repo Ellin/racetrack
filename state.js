@@ -66,4 +66,3 @@ export function isRaceRunning() {
     }
     return true;
 }
-

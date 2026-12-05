@@ -16,7 +16,7 @@ setEventListeners();
 function setSocketListeners(socket) {
     socket.on('connect', () => {
         alert("connected");
-        document.body.querySelector('.key-form').classList.add('hidden');       
+        document.body.querySelector('.key-form').classList.add('hidden');
     })
 
     socket.on('connect_error', (err) => {
@@ -78,7 +78,7 @@ function setEventListeners() {
 
 // displayControlView shows the correct race control interface view
 function displayControlView(raceControlView, sessions) {
-        switch (raceControlView) {
+    switch (raceControlView) {
         case RaceControlView.waiting:
             displayNextRaceData(sessions);
             break;
@@ -101,6 +101,7 @@ function hideControlViews() {
 
 // displayNextRaceData constructs and displays the next race view,
 // showing the upcoming race data along with a start race button.
+
 function displayNextRaceData(sessions) {
     hideControlViews();
     startRaceView.classList.remove('hidden');
@@ -112,8 +113,8 @@ function displayNextRaceData(sessions) {
     }
 
     const session = sessions[0];
-    const raceId = session.id; 
-    const drivers = session.drivers; 
+    const raceId = session.id;
+    const drivers = session.drivers.filter((driver) => driver.name !== "")
 
     console.log(raceId, drivers);
 
@@ -124,13 +125,24 @@ function displayNextRaceData(sessions) {
     const sessionTable = document.createElement("table");
     startRaceView.appendChild(sessionTable);
 
+    const headerRow = document.createElement("tr")
+
+    const driverHeader = document.createElement("th")
+    driverHeader.textContent = "Driver"
+
+    const carHeader = document.createElement("th")
+    carHeader.textContent = "Car"
+
+    headerRow.append(driverHeader, carHeader)
+    sessionTable.appendChild(headerRow)
+
     // Build and display table of next race data showing the driver names and their car numbers
     drivers.forEach((driver) => {
         const row = document.createElement("tr");
         sessionTable.appendChild(row);
 
         const driverCell = document.createElement("td");
-        driverCell.textContent = driver.name; 
+        driverCell.textContent = driver.name;
         row.appendChild(driverCell);
 
         const carCell = document.createElement("td");
@@ -143,7 +155,7 @@ function displayNextRaceData(sessions) {
 
 function displayRaceModeView() {
     hideControlViews();
-    raceModeView.classList.remove('hidden');  
+    raceModeView.classList.remove('hidden');
 }
 
 function displayEndSessionView() {
