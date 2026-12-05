@@ -16,17 +16,16 @@ export function registerObserverHandlers() {
 
 function updateFastestTime(carId, now) {
     const driver = getCurrentSession()?.drivers.find((driver) => driver.carId == carId);
-
     driver.currentLap++;
 
     // Each car's first lap starts when it passes the lap line for the first time
     if (driver.currentLap === 1) { 
-        driver.previousTime = now;
+        driver.prevCrossingTime = now;
         return;
     }
 
-    const newLapTime = now - driver.previousTime;
-    driver.previousTime = now;
+    const newLapTime = now - driver.prevCrossingTime;
+    driver.prevCrossingTime = now;
 
     if (driver.fastestTime === null) {
         driver.fastestTime = newLapTime;
