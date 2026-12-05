@@ -14,12 +14,20 @@ function setSocketListeners(socket) {
         document.body.querySelector('.key-form').classList.add('hidden');       
     })
 
+    socket.on('init', (drivers) => {
+        showControls(drivers);
+    })
+
     socket.on('connect_error', (err) => {
         console.log(err.message); // TO DO: Show user friendly error
     })
 
     socket.on('raceRunning', (drivers) => {
         showControls(drivers);
+    })
+
+    socket.on('sessionEnded', () => {
+        showSessionEndView();
     })
 }
 
@@ -46,6 +54,10 @@ function showControls(drivers) {
     })
 }
 
+function showSessionEndView() {
+    controlsDiv.innerHTML = `<p>Race session ended.</>`;
+}
+
 function setEventListeners() {
     controlsDiv.addEventListener("click", (e) => {
         const button = e.target.closest(".lap-btn");
@@ -54,3 +66,4 @@ function setEventListeners() {
         }
     })
 }
+
