@@ -84,3 +84,7 @@ export function isRaceRunning() {
     }
     return true;
 }
+
+export function getCurrentSession() {
+    return sessions[0]; // Returns undefined if there are no sessions
+}
