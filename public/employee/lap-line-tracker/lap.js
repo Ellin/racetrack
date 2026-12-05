@@ -27,6 +27,11 @@ function showControls(drivers) {
     controlsDiv.classList.remove('hidden');
     controlsDiv.innerHTML = ""; // If connection is lost without a page refresh, don't want duplicate rendering
 
+    if (!drivers) {
+        controlsDiv.innerHTML = `<p>No active race session.</p>`;
+        return;
+    }
+
     drivers.forEach((driver) => {
         const button = document.createElement("button");
         button.id = driver.carId;
