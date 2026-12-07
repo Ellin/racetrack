@@ -83,14 +83,20 @@ function displaySessions() {
   raceList.textContent = ""
   sessions.forEach((session) => {
     const raceDiv = document.createElement("div")
+    raceDiv.classList.add("race-row")
     raceDiv.textContent = `Race ${session.id}`
     raceDiv.id = `race-${session.id}`
     const editRaceButton = document.createElement("button")
     const deleteRaceButton = document.createElement("button")
-    raceDiv.append(editRaceButton, deleteRaceButton)
+    const raceListButtons = document.createElement("button")
+    raceListButtons.classList.add("race-list-buttons")
+    raceListButtons.append(editRaceButton, deleteRaceButton)
+    raceDiv.append(raceListButtons)
     raceList.appendChild(raceDiv)
-    editRaceButton.textContent = "Edit"
+    editRaceButton.textContent = "Edit drivers"
+    editRaceButton.style.color = "yellow"
     deleteRaceButton.textContent = "Delete"
+    deleteRaceButton.style.color = "red"
     editRaceButton.addEventListener("click", () => selectRace(session))
     deleteRaceButton.addEventListener("click", () => deleteRace(session))
   })
@@ -123,12 +129,20 @@ function displayRaceDetail() {
 
   assignedDrivers.forEach((driver) => {
     const row = document.createElement("div")
+    row.classList.add("driver-row")
     row.textContent = `${driver.name} - ${driver.carId}`
     const editDriverButton = document.createElement("button")
     const deleteDriverButton = document.createElement("button")
+    const driverListButton = document.createElement("button")
+    driverListButton.classList.add("race-list-buttons")
+    driverListButton.append(editDriverButton, deleteDriverButton)
+    editDriverButton.classList.add("driver-list-buttons")
+    deleteDriverButton.classList.add("driver-list-buttons")
     editDriverButton.textContent = "Edit"
+    editDriverButton.style.color = "yellow"
     deleteDriverButton.textContent = "Delete"
-    row.append(editDriverButton, deleteDriverButton)
+    deleteDriverButton.style.color = "red"
+    row.append(driverListButton)
     raceDrivers.appendChild(row)
     editDriverButton.addEventListener("click", () => editDriver(driver))
     deleteDriverButton.addEventListener("click", () => deleteDriver(session.id, driver))
