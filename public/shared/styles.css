@@ -4,4 +4,19 @@
     --danger-mode-color: red;
     --finish-mode-color: black; /* TODO: Change to checkboard pattern*/
     --dark-bg-color: #1B1B1B;
+    --blue-highlight-color: #00D0FF;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+* {
+    margin: 0;
+}
+
+body {
+    font-family: sans-serif;
 }
