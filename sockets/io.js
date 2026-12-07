@@ -12,6 +12,8 @@ export const observerNamespace = io.of("/lap-line-tracker");
 // Public namespaces
 export const flagNamespace = io.of("/race-flag");
 export const countdownNamespace = io.of("/race-countdown");
+export const nextRaceNamespace = io.of("/next-race");
+
 
 // Use authentication middleware
 safetyNamespace.use(requireKey(keys.safety));
