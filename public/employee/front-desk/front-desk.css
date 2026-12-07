@@ -15,16 +15,6 @@ h2 {
   padding: 60px 0 0 0;
 }
 
-.key-form {
-  background-color: #1B1B1B;
-  color: white;
-}
-
-#access-key {
-  border-radius: 5px;
-  border-style: none;
-}
-
 input,
 select,
 button {
@@ -34,12 +24,6 @@ button {
 
 .front-desk-view {
   padding: 0 100px;
-}
-
-#access-key-submit-button {
-  color: #00ff1e;
-  background-color: #203337;
-  border-radius: 5px;
 }
 
 @media (min-width: 600px) {
@@ -82,6 +66,14 @@ body {
   gap: 20px;
 }
 
+.edit-race-button {
+  color: yellow
+}
+
+.delete-race-button {
+  color: red
+}
+
 .race-list-buttons button {
   padding: 0;
   margin: 0;
@@ -104,6 +96,14 @@ body {
   padding-bottom: 1rem;
 }
 
+.edit-driver-button {
+  color: yellow;
+}
+
+.delete-driver-button {
+  color: red
+}
+
 #edit-driver-dialog,
 #edit-race-form {
   border-radius: 10px;
@@ -123,10 +123,6 @@ body {
   border-radius: 6px;
   border-style: none;
 }
-
-/* #race-list button{
-  padding: 0 100px;
-} */
 
 #race-drivers>div {
   border-bottom: 1px solid white;

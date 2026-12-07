@@ -90,13 +90,13 @@ function displaySessions() {
     const deleteRaceButton = document.createElement("button")
     const raceListButtons = document.createElement("button")
     raceListButtons.classList.add("race-list-buttons")
+    editRaceButton.classList.add("edit-race-button")
+    deleteRaceButton.classList.add("delete-race-button")
     raceListButtons.append(editRaceButton, deleteRaceButton)
     raceDiv.append(raceListButtons)
     raceList.appendChild(raceDiv)
     editRaceButton.textContent = "Edit drivers"
-    editRaceButton.style.color = "yellow"
     deleteRaceButton.textContent = "Delete"
-    deleteRaceButton.style.color = "red"
     editRaceButton.addEventListener("click", () => selectRace(session))
     deleteRaceButton.addEventListener("click", () => deleteRace(session))
   })
@@ -138,10 +138,10 @@ function displayRaceDetail() {
     driverListButton.append(editDriverButton, deleteDriverButton)
     editDriverButton.classList.add("driver-list-buttons")
     deleteDriverButton.classList.add("driver-list-buttons")
+    editDriverButton.classList.add("edit-driver-button")
+    deleteDriverButton.classList.add("delete-driver-button")
     editDriverButton.textContent = "Edit"
-    editDriverButton.style.color = "yellow"
     deleteDriverButton.textContent = "Delete"
-    deleteDriverButton.style.color = "red"
     row.append(driverListButton)
     raceDrivers.appendChild(row)
     editDriverButton.addEventListener("click", () => editDriver(driver))
