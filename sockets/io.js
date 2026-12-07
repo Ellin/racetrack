@@ -13,6 +13,7 @@ export const observerNamespace = io.of("/lap-line-tracker");
 export const flagNamespace = io.of("/race-flag");
 export const countdownNamespace = io.of("/race-countdown");
 export const nextRaceNamespace = io.of("/next-race");
+export const leaderboardNamespace = io.of("/leader-board");
 
 
 // Use authentication middleware

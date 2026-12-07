@@ -31,6 +31,11 @@ router.get('/race-countdown', (req, res) => {
     res.sendFile(path.join(publicDir, 'guest/race-countdown/race-countdown.html'));
 })
 
+// Leaderboard
+router.get('/leader-board', (req, res) => {
+    res.sendFile(path.join(publicDir, 'guest/leader-board/leader-board.html'));
+})
+
 router.get('/next-race', (req, res) => {
     res.sendFile(path.join(publicDir, 'guest/next-race/next-race.html'));
 })
