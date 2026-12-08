@@ -69,6 +69,7 @@ function startCountdown() {
 function endRace() {
     console.log("race over");
     setRaceMode(RaceMode.finish);
+    setRaceControlView(RaceControlView.finished);
     flagNamespace.emit('changeRaceMode', getRaceMode());
     leaderboardNamespace.emit('changeRaceMode', getRaceMode());
     safetyNamespace.emit('raceFinished');
