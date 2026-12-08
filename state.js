@@ -27,6 +27,10 @@ export function getCurrentSession() {
     return currentSession;
 }
 
+export function getCurrentDrivers() {
+    return currentSession?.drivers.filter((driver) => !!driver.name);
+}
+
 export function getRaceMode() {
     return raceMode;
 }

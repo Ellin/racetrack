@@ -1,5 +1,5 @@
-import { safetyNamespace, nextRaceNamespace, flagNamespace, countdownNamespace, observerNamespace } from "./io.js";
-import { sessions, startNextSession, endSession, getRaceMode, setRaceMode, getRaceControlView, setRaceControlView, setEndTime, getRemainingTime, isRaceRunning, getCurrentSession } from "../state.js";
+import { safetyNamespace, nextRaceNamespace, flagNamespace, leaderboardNamespace, countdownNamespace, observerNamespace } from "./io.js";
+import { sessions, startNextSession, endSession, getRaceMode, setRaceMode, getRaceControlView, setRaceControlView, setEndTime, getRemainingTime, isRaceRunning, getCurrentSession, getCurrentDrivers } from "../state.js";
 import { RaceMode, RaceControlView } from "../shared/constants.js";
 import { RACE_DURATION_MS } from "../config.js";
 
@@ -12,7 +12,9 @@ export function registerSafetyHandlers() {
             startNextSession();
             socket.emit('startRace');
             flagNamespace.emit('changeRaceMode', getRaceMode());
+            leaderboardNamespace.emit('changeRaceMode', getRaceMode());
             observerNamespace.emit('raceRunning', getCurrentSession()?.drivers);
+            leaderboardNamespace.emit('startRace', getCurrentDrivers());
             startCountdown();
         });
         socket.on('changeRaceMode', (newMode) => {
@@ -21,6 +23,7 @@ export function registerSafetyHandlers() {
             }
             socket.emit('changeRaceMode', getRaceMode());
             flagNamespace.emit('changeRaceMode', getRaceMode());
+            leaderboardNamespace.emit('changeRaceMode', getRaceMode());
 
             if (getRaceMode() === RaceMode.finish) {
                 setRaceControlView(RaceControlView.finished);
@@ -31,6 +34,7 @@ export function registerSafetyHandlers() {
             endSession();
             setRaceMode(RaceMode.danger);
             flagNamespace.emit('changeRaceMode', getRaceMode());
+            leaderboardNamespace.emit('changeRaceMode', getRaceMode());
             observerNamespace.emit('sessionEnded');
 
             setRaceControlView(RaceControlView.waiting);
@@ -65,6 +69,8 @@ function startCountdown() {
 function endRace() {
     console.log("race over");
     setRaceMode(RaceMode.finish);
+    setRaceControlView(RaceControlView.finished);
     flagNamespace.emit('changeRaceMode', getRaceMode());
+    leaderboardNamespace.emit('changeRaceMode', getRaceMode());
     safetyNamespace.emit('raceFinished');
 }

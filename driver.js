@@ -4,7 +4,7 @@ export class Driver {
     this.name = name
     this.fastestTime = null
     this.currentLap = 0
-    this.previousTime = null
+    this.prevCrossingTime  = null
   }
 
   add(name) {
@@ -26,6 +26,6 @@ export class Driver {
     this.name = ""
     this.fastestTime = null
     this.currentLap = 0
-    this.previousTime = null
+    this.prevCrossingTime = null
   }
 }

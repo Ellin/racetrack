@@ -16,7 +16,7 @@ function setSocketListeners(socket) {
     })
 }
 
-class Countdown {
+export class Countdown {
     constructor(remainingTime, renderFn) {
         this.remainingTime = remainingTime;
         this.render = renderFn;

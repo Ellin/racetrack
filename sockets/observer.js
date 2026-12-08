@@ -1,9 +1,10 @@
-import { observerNamespace } from "./io.js";
-import { getCurrentSession, isRaceRunning } from "../state.js";
+import { observerNamespace, leaderboardNamespace } from "./io.js";
+import { getCurrentSession, getCurrentDrivers, getRemainingTime, isRaceRunning } from "../state.js";
 
 export function registerObserverHandlers() {
     observerNamespace.on('connection', (socket) => {
         socket.emit('init', getCurrentSession()?.drivers);
+        socket.emit('updateCountdown', getRemainingTime(), isRaceRunning());
 
         socket.on('lap', (carId) => {
             if (!isRaceRunning()) {
@@ -12,7 +13,7 @@ export function registerObserverHandlers() {
             }
             console.log(`New lap: car ${carId}`);
             updateFastestTime(Number(carId), Date.now());
-            console.log(getCurrentSession());
+            leaderboardNamespace.emit('lap', getCurrentDrivers());
         })
     })
 }
