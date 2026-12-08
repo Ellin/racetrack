@@ -1,5 +1,7 @@
 import { RaceMode } from "/shared/constants.js";
+import { Countdown } from "../race-countdown/race-countdown.js";
 
+const countdown = new Countdown(0, render);
 const leaderboardSocket = io("/leader-board");
 setSocketListeners(leaderboardSocket);
 
@@ -27,6 +29,15 @@ function setSocketListeners(socket) {
 
     socket.on('lap', (drivers) => {
         updateLeaderboard(drivers);
+    })
+
+    socket.on('updateCountdown', (remainingTime, running) => {
+        countdown.remainingTime = remainingTime
+        if (!running) {
+            countdown.stop();
+            return;
+        }
+        countdown.start();
     })
 }
 
@@ -88,4 +99,10 @@ function formatTime(ms) {
     const seconds = Math.floor(ms/1000) %60;
 
     return String(minutes).padStart(2, "0") + ":" + String(seconds).padStart(2, "0");
+}
+
+function render(time) {
+    const format = (timeDigits) => String(timeDigits).padStart(2, "0");
+
+    document.querySelector('.timer').textContent = `${format(time.minutes)}:${format(time.seconds)}`;
 }

@@ -1,9 +1,10 @@
 import { observerNamespace, leaderboardNamespace } from "./io.js";
-import { getCurrentSession, getCurrentDrivers, isRaceRunning } from "../state.js";
+import { getCurrentSession, getCurrentDrivers, getRemainingTime, isRaceRunning } from "../state.js";
 
 export function registerObserverHandlers() {
     observerNamespace.on('connection', (socket) => {
         socket.emit('init', getCurrentSession()?.drivers);
+        socket.emit('updateCountdown', getRemainingTime(), isRaceRunning());
 
         socket.on('lap', (carId) => {
             if (!isRaceRunning()) {
