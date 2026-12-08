@@ -2,9 +2,9 @@
 function setupKeyForm(socket) {
     const formHTML = `
     <form class="key-form">
-        <label for="access-key">Access key</label>
+        <label for="access-key">Access key: </label>
         <input type="password" id="access-key">
-        <button>Submit</button>
+        <button id="access-key-submit-button">Submit</button>
     </form>`;
 
     document.body.insertAdjacentHTML('afterbegin', formHTML);

@@ -6,6 +6,15 @@ body {
   margin: 30px;
 }
 
+h1 {
+  color: white;
+}
+
+h2 {
+  color: white;
+  padding: 60px 0 0 0;
+}
+
 input,
 select,
 button {
@@ -13,7 +22,127 @@ button {
   margin: 5px;
 }
 
+.front-desk-view {
+  padding: 0 100px;
+}
+
+@media (min-width: 600px) {
+  .front-desk-view {
+    padding: 0 20%;
+  }
+
+}
+
 button {
-  background: yellow;
+  background-color: #1B1B1B;
+  color: white;
   cursor: pointer;
+  border: none;
+}
+
+#race-list {
+  background-color: #1B1B1B;
+  color: white;
+}
+
+#selected-race {
+  background-color: #1B1B1B;
+  color: white;
+}
+
+body {
+  background-color: #1B1B1B;
+}
+
+
+#selected-race {
+  color: white;
+}
+
+.race-list-buttons {
+  padding: 0;
+  margin: 0;
+  display: flex;
+  gap: 20px;
+}
+
+.edit-race-button {
+  color: yellow
+}
+
+.delete-race-button {
+  color: red
+}
+
+.race-list-buttons button {
+  padding: 0;
+  margin: 0;
+}
+
+#create-race,
+#add-new-driver {
+  color: #00D1FF;
+  background-color: #1B1B1B;
+  border: none;
+}
+
+#save-race-drivers {
+  color: green;
+}
+
+#edit-driver-dialog-header {
+  color: black;
+  margin: 0;
+  padding-bottom: 1rem;
+}
+
+.edit-driver-button {
+  color: yellow;
+}
+
+.delete-driver-button {
+  color: red
+}
+
+#edit-driver-dialog,
+#edit-race-form {
+  border-radius: 10px;
+  background-color: #CECECE;
+}
+
+#save-driver-edit,
+#add-to-race {
+  background-color: #A100FF;
+  border-radius: 5px;
+
+}
+
+#edit-driver-name,
+#edit-driver-car,
+#driver-name {
+  border-radius: 6px;
+  border-style: none;
+}
+
+#race-drivers>div {
+  border-bottom: 1px solid white;
+}
+
+#race-list>div {
+  border-bottom: 1px solid white;
+}
+
+.race-row {
+  display: flex;
+  height: 50px;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.driver-row {
+  display: flex;
+  height: 50px;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
 }

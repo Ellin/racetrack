@@ -5,6 +5,7 @@
   <meta charset="UTF-8">
   <title>Front desk</title>
   <link rel="stylesheet" href="/employee/front-desk/front-desk.css">
+  <link rel="stylesheet" href="/shared/key-form.css">
   <script src="/socket.io/socket.io.js" defer></script>
   <script src="/shared/key-form.js" defer></script>
   <script src="/employee/front-desk/front-desk.js" defer></script>
@@ -13,15 +14,15 @@
 <body>
   <div class="front-desk-view hidden">
     <div>
-      <h1> Upcoming races</h1>
-      <button id="create-race">Create a race</button>
+      <h1> Upcoming race sessions</h1>
+      <button id="create-race">+ Add new race</button>
       <div id="race-list"></div>
       <h2>Editing Race</h2>
       <div id="selected-race">
         <h3 id="selected-race-name">Nothing selected</h3>
         <div id="race-drivers"></div>
         <p class="no-drivers-msg hidden">No drivers assigned yet</p>
-        <button id="add-new-driver"> Add new Driver</button>
+        <button id="add-new-driver"> + Add new Driver</button>
         <button id="save-race-drivers" type="button" class="hidden">Save all changes</button>
       </div>
     </div>
@@ -31,9 +32,10 @@
     <button id="add-to-race">Add to Race</button>
   </dialog>
   <dialog id="edit-driver-dialog">
-    <label for="edit-driver-name">Driver name</label>
+    <h3 id="edit-driver-dialog-header">Editing Driver</h3>
+    <label for="edit-driver-name"> Name </label>
     <input type="text" id="edit-driver-name">
-    <label for="edit-driver-car">Car Number</label>
+    <label for="edit-driver-car">Car </label>
     <input type="text" id="edit-driver-car">
     <button id="save-driver-edit">Save</button>
   </dialog>
