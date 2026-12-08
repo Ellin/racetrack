@@ -1,5 +1,5 @@
 import { safetyNamespace, nextRaceNamespace, flagNamespace, leaderboardNamespace, countdownNamespace, observerNamespace } from "./io.js";
-import { sessions, startNextSession, endSession, getRaceMode, setRaceMode, getRaceControlView, setRaceControlView, setEndTime, getRemainingTime, isRaceRunning, getCurrentSession } from "../state.js";
+import { sessions, startNextSession, endSession, getRaceMode, setRaceMode, getRaceControlView, setRaceControlView, setEndTime, getRemainingTime, isRaceRunning, getCurrentSession, getCurrentDrivers } from "../state.js";
 import { RaceMode, RaceControlView } from "../shared/constants.js";
 import { RACE_DURATION_MS } from "../config.js";
 
@@ -14,6 +14,7 @@ export function registerSafetyHandlers() {
             flagNamespace.emit('changeRaceMode', getRaceMode());
             leaderboardNamespace.emit('changeRaceMode', getRaceMode());
             observerNamespace.emit('raceRunning', getCurrentSession()?.drivers);
+            leaderboardNamespace.emit('startRace', getCurrentDrivers());
             startCountdown();
         });
         socket.on('changeRaceMode', (newMode) => {

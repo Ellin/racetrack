@@ -1,5 +1,5 @@
-import { observerNamespace } from "./io.js";
-import { getCurrentSession, isRaceRunning } from "../state.js";
+import { observerNamespace, leaderboardNamespace } from "./io.js";
+import { getCurrentSession, getCurrentDrivers, isRaceRunning } from "../state.js";
 
 export function registerObserverHandlers() {
     observerNamespace.on('connection', (socket) => {
@@ -12,7 +12,7 @@ export function registerObserverHandlers() {
             }
             console.log(`New lap: car ${carId}`);
             updateFastestTime(Number(carId), Date.now());
-            console.log(getCurrentSession());
+            leaderboardNamespace.emit('lap', getCurrentDrivers());
         })
     })
 }

@@ -5,6 +5,7 @@ setSocketListeners(leaderboardSocket);
 
 // HTML Elements
 const flagEl = document.body.querySelector('.flag-block');
+const leaderboard = document.body.querySelector('tbody');
 
 function setSocketListeners(socket) {
     socket.on('connect', () => {
@@ -19,10 +20,43 @@ function setSocketListeners(socket) {
     socket.on('changeRaceMode', (raceMode) => {
         updateFlagDisplay(raceMode);
     })
+
+    socket.on('startRace', (drivers) => {
+        updateLeaderboard(drivers);
+    })
+
+    socket.on('lap', (drivers) => {
+        updateLeaderboard(drivers);
+    })
 }
 
 function updateLeaderboard(drivers) {
     console.log(drivers);
+    if (!drivers) {
+        return;
+    }
+
+    leaderboard.innerHTML = "";
+
+    drivers.sort((a, b) => {
+        if (a.fastestTime === null) {
+            return 1; // positive: a after b 
+        }
+        if (b.fastestTime === null) {
+            return -1; // negative: a before b
+        }
+        return a.fastestTime - b.fastestTime
+    }).forEach((driver, i) => {
+        const row = document.createElement('tr');
+        row.innerHTML = `
+            <td class="rank">${i+1}</td>
+            <td class="car">${driver.carId}</td>
+            <td class="driver">${driver.name}</td>
+            <td class="lap">${driver.currentLap}</td>
+            <td class="fastest-time">${driver.fastestTime}</td>
+        `;
+        leaderboard.appendChild(row);
+    })
 }
 
 function updateFlagDisplay(raceMode) {
