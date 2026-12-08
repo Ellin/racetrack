@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/shared/styles.css">
+    <link rel="stylesheet" href="/guest/leader-board/leader-board.css">
+    <script src="/socket.io/socket.io.js" defer></script>
+    <script type="module" src="/guest/leader-board/leader-board.js" defer></script>
+    <title>Leaderboard</title>
+</head>
+<body>
+    <div class="leaderboard">
+        <div class="header-wrapper">
+            <h1>Leaderboard</h1>
+            <div class="flag-mode-wrapper">
+                <h2>Flag</h2>
+                <span class="flag-block"></span>
+            </div>
+            <span class="timer">00:00</span>
+        </div>
+        <table>
+            <colgroup>
+                <col class="rank">
+                <col class="car">
+                <col class="driver">
+                <col class="lap">
+                <col class="fastest-time">
+            </colgroup>
+            <thead>
+                <tr>
+                    <th class="rank">Rank</th>
+                    <th class="car">Car</th>
+                    <th class="driver">Driver</th>
+                    <th class="lap">Current Lap</th>
+                    <th class="fastest-time">Fastest Time</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="rank">1</td>
+                    <td class="car">4</td>
+                    <td class="driver">Mike Lorando</td>
+                    <td class="lap">5</td>
+                    <td class="fastest-time">06:32</td>
+                </tr>
+
+                <tr>
+                    <td class="rank">1</td>
+                    <td class="car">4</td>
+                    <td class="driver">Mike Lorando</td>
+                    <td class="lap">5</td>
+                    <td class="fastest-time">06:32</td>
+                </tr>
+                <tr>
+                    <td class="rank">1</td>
+                    <td class="car">4</td>
+                    <td class="driver">Mike Lorando</td>
+                    <td class="lap">5</td>
+                    <td class="fastest-time">06:32</td>
+                </tr>
+
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

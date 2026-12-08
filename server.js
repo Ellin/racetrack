@@ -7,6 +7,7 @@ import { registerSafetyHandlers } from './sockets/safety.js';
 import { registerFlagHandlers } from './sockets/flag.js';
 import { registerCountdownHandlers } from './sockets/countdown.js';
 import { registerObserverHandlers } from './sockets/observer.js';
+import { registerLeaderboardHandlers } from './sockets/leaderboard.js';
 
 const app = express();
 const server = createServer(app); // Create a Node.js HTTP server that uses the Express app to handle HTTP
@@ -18,6 +19,7 @@ registerSafetyHandlers();
 registerObserverHandlers();
 registerFlagHandlers();
 registerCountdownHandlers();
+registerLeaderboardHandlers();
 
 
 // Serve static files from these folders:

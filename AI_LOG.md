@@ -10,6 +10,11 @@
 - **Changed or rejected:** what you changed or threw away, and why.
 ```
 ------------------------------------------------------------------------
+## 7. Styling tables
+- **Asked:** How to change the width of table columns?
+- **Kept:** Use of `colgroup` HTML element to specify columns for styling.
+- **Changed or rejected:** AI's examples used inline styling. Instead of using inline styling, I used CSS classes and defined styles in `.css` files. Defining classes in external CSS files are easier to maintain vs cluttering HTML files.
+
 ## 6. JavaScript Array Methods and DOM Updates
 - **Asked:** Explain how addEventListener() works, especially why arrow functions (() =>) are needed when passing arguments.
 - **Kept:** SetUpEventListeners(), and arrow function callbacks for dynamically created buttons.

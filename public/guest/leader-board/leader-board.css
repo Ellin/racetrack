@@ -1,0 +1,92 @@
+body {
+    background-color: var(--dark-bg-color);
+    display: flex;
+    justify-content: center;
+}
+
+.leaderboard {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 80%;
+    height: 100vh;
+    padding: 5% 0;
+}
+
+/* HEADER AREA STYLING */
+.header-wrapper {
+    display: flex;
+    width: 100%;
+    color: white;
+    justify-content: space-between;
+    align-items: center;
+}
+
+h1, h2 {
+    font-size: 36px;
+}
+
+.flag-mode-wrapper {
+    display: flex;
+    gap: 10px;
+}
+
+.flag-block {
+    display: inline-block;
+    width: 150px;
+    background-color: pink;
+}
+
+.header-wrapper .timer {
+    color: red;
+    font-weight: bold;
+    font-size: 42px;
+}
+
+/* LEADERBOARD TABLE STYLING */
+table {
+    margin-top: 25px;
+    width: 100%;
+    background-color:rgb(153, 141, 206);
+}
+
+thead {
+    font-size:24px;
+}
+
+thead, tbody {
+    background-color: white;
+}
+
+th, td {
+    padding: 10px;
+}
+
+tbody {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.rank, .car {
+    width: 100px;
+}
+
+.lap, .fastest-time {
+    width: 200px;
+}
+
+.rank, .car, .lap, .fastest-time {
+    text-align: center;
+}
+
+.rank {
+    background-color: yellow;
+}
+
+.car, .fastest-time {
+    background-color: var(--safe-mode-color);
+}
+
+.driver {
+    text-align: left;
+}
