@@ -53,7 +53,7 @@ function updateLeaderboard(drivers) {
             <td class="car">${driver.carId}</td>
             <td class="driver">${driver.name}</td>
             <td class="lap">${driver.currentLap}</td>
-            <td class="fastest-time">${driver.fastestTime}</td>
+            <td class="fastest-time">${formatTime(driver.fastestTime)}</td>
         `;
         leaderboard.appendChild(row);
     })
@@ -76,4 +76,16 @@ function updateFlagDisplay(raceMode) {
         default:
             console.log('something went wrong');
     }
+}
+
+// formatTime takes an int (time in ms) and returns a string in format MM:SS
+function formatTime(ms) {
+    if (ms === null) {
+        return "N/A";
+    }
+
+    const minutes = Math.floor(ms/1000/60);
+    const seconds = Math.floor(ms/1000) %60;
+
+    return String(minutes).padStart(2, "0") + ":" + String(seconds).padStart(2, "0");
 }
