@@ -10,6 +10,7 @@ const startRaceBtn = document.querySelector("#start-race");
 const startRaceView = document.body.querySelector('.start-race-view');
 const raceModeView = document.body.querySelector('.race-mode-view');
 const endSessionView = document.body.querySelector('.end-session-view');
+const selectedRaceMode = document.body.querySelector('#selected-race-mode')
 
 setEventListeners();
 
@@ -28,9 +29,9 @@ function setSocketListeners(socket) {
         hideControlViews();
     })
 
-    socket.on('initialData', (raceControlView, sessions) => {
+    socket.on('initialData', (raceControlView, sessions, raceMode) => {
         console.log("raceControlView:", raceControlView, "sessions:", sessions);
-        displayControlView(raceControlView, sessions);
+        displayControlView(raceControlView, sessions, raceMode);
     })
 
     socket.on('startRace', () => {
@@ -38,6 +39,7 @@ function setSocketListeners(socket) {
     })
 
     socket.on('changeRaceMode', (newMode) => {
+        updateFlagDisplay(newMode)
         console.log(newMode);
     })
 
@@ -46,6 +48,7 @@ function setSocketListeners(socket) {
     })
 
     socket.on('endSession', (sessions) => {
+
         displayNextRaceData(sessions);
     })
 }
@@ -72,21 +75,26 @@ function setEventListeners() {
     })
 
     document.querySelector("#end-session").addEventListener("click", () => {
+        document.querySelector("h3").classList.add("hidden")
         safetySocket.emit('endSession');
     })
 }
 
+function updateFlagDisplay(raceMode) {
+    // document.body.dataset.raceMode = raceMode
+    selectedRaceMode.innerHTML = `<h3 class="${raceMode}">Race mode: ${raceMode}</h3>`
+}
 // displayControlView shows the correct race control interface view
-function displayControlView(raceControlView, sessions) {
+function displayControlView(raceControlView, sessions, raceMode) {
     switch (raceControlView) {
         case RaceControlView.waiting:
-            displayNextRaceData(sessions);
+            displayNextRaceData(sessions,);
             break;
         case RaceControlView.running:
-            displayRaceModeView();
+            displayRaceModeView(raceMode);
             break;
         case RaceControlView.finished:
-            displayEndSessionView();
+            displayEndSessionView(raceMode);
             break;
         default:
             alert('something went wrong');
@@ -123,22 +131,28 @@ function displayNextRaceData(sessions) {
     startRaceView.appendChild(sessionHeader);
 
     const sessionTable = document.createElement("table");
+    sessionTable.classList.add("race-table")
     startRaceView.appendChild(sessionTable);
 
     const headerRow = document.createElement("tr")
 
     const driverHeader = document.createElement("th")
+    // driverHeader.classList.add("driver-header")
     driverHeader.textContent = "Driver"
 
     const carHeader = document.createElement("th")
+    // carHeader.classList.add("car-header")
     carHeader.textContent = "Car"
-
-    headerRow.append(driverHeader, carHeader)
+    const raceTableHeader = document.createElement("div")
+    raceTableHeader.classList.add("race-table-header")
+    raceTableHeader.append(driverHeader, carHeader)
+    headerRow.append(raceTableHeader)
     sessionTable.appendChild(headerRow)
 
     // Build and display table of next race data showing the driver names and their car numbers
     drivers.forEach((driver) => {
         const row = document.createElement("tr");
+        row.classList.add("driver-detail-row")
         sessionTable.appendChild(row);
 
         const driverCell = document.createElement("td");
@@ -153,12 +167,14 @@ function displayNextRaceData(sessions) {
     startRaceView.appendChild(startRaceBtn);
 }
 
-function displayRaceModeView() {
+function displayRaceModeView(raceMode) {
     hideControlViews();
     raceModeView.classList.remove('hidden');
+    updateFlagDisplay(raceMode)
 }
 
-function displayEndSessionView() {
+function displayEndSessionView(raceMode) {
     hideControlViews();
     endSessionView.classList.remove('hidden');
+    updateFlagDisplay(raceMode)
 }

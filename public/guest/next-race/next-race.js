@@ -1,5 +1,4 @@
 const nextRaceSocket = io("/next-race");
-// import { safetynameSpace } from "./io.js";
 
 setSocketListeners(nextRaceSocket)
 
