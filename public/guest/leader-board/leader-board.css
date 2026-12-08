@@ -34,7 +34,6 @@ h1, h2 {
 .flag-block {
     display: inline-block;
     width: 150px;
-    background-color: pink;
 }
 
 .header-wrapper .timer {
