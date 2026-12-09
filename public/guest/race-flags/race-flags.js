@@ -1,7 +1,9 @@
 import { RaceMode } from "/shared/constants.js";
+import { addFullscreenBtn } from "/shared/shared.js";
 
 const flagSocket = io("/race-flag");
 setSocketListeners(flagSocket);
+addFullscreenBtn();
 
 function setSocketListeners(socket) {
     socket.on('connect', () => {
