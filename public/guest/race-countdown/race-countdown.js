@@ -1,9 +1,11 @@
 import { Countdown } from "../../shared/countdown.js";
+import { addFullscreenBtn } from "/shared/shared.js";
 
 const countdownSocket = io("/race-countdown");
 const countdown = new Countdown(0, render);
 
 setSocketListeners(countdownSocket);
+addFullscreenBtn();
 
 function setSocketListeners(socket) {
     socket.on('connect', () => {
