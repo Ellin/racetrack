@@ -28,7 +28,7 @@ export function registerSafetyHandlers() {
 
             if (getRaceMode() === RaceMode.finish) {
                 setRaceControlView(RaceControlView.finished);
-                socket.emit('raceFinished');
+                socket.emit('raceFinished', getRaceMode());
             }
         })
         socket.on('endSession', () => {
@@ -74,5 +74,5 @@ function endRace() {
     setRaceControlView(RaceControlView.finished);
     flagNamespace.emit('changeRaceMode', getRaceMode());
     leaderboardNamespace.emit('changeRaceMode', getRaceMode());
-    safetyNamespace.emit('raceFinished');
+    safetyNamespace.emit('raceFinished', getRaceMode());
 }
