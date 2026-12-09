@@ -2,6 +2,124 @@
     display: none;
 }
 
-button {
+body {
+    background-color: var(--dark-bg-color);
+    padding: 15px;
+}
+
+#start-race {
+    background-color: #14AE5C;
+    padding: 30px 30px;
+    font-weight: bold;
+    border-style: none;
+    cursor: pointer;
+}
+
+h1 {
+    color: white;
+}
+
+h2 {
+    width: fit-content;
+    color: white;
+    border-bottom: 1px solid white;
+}
+
+.race-table {
+    color: white;
+}
+
+.start-race-view {
+    padding: 0 100px;
+}
+
+@media (min-width: 600px) {
+    .start-race-view {
+        padding: 0 20%;
+    }
+
+}
+
+.race-table-header {
+    display: flex;
+    gap: 30px;
+    border-bottom: 1px solid white;
+}
+
+table {
+    padding: 15px 0;
+}
+
+.driver-detail-row {
+    display: flex;
+    height: 30px;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.race-control-modes {
+    display: flex;
+    gap: 15px;
+    margin: 15px 0;
+}
+
+#selected-race-mode .safe {
+    border-bottom-color: var(--safe-mode-color);
+}
+
+#selected-race-mode .hazard {
+    border-bottom-color: var(--hazard-mode-color);
+}
+
+#selected-race-mode .danger {
+    border-bottom-color: var(--danger-mode-color);
+}
+
+#selected-race-mode .finish {
+    border-bottom-color: var(--finish-mode-color);
+}
+
+#safe {
+    background-color: var(--safe-mode-color);
+    padding: 40px;
+    border-style: none;
+    font-weight: bold;
+}
+
+#hazard {
+    background-color: var(--hazard-mode-color);
+    padding: 40px;
+    border-style: none;
+    font-weight: bold;
+}
+
+#danger {
+    background-color: var(--danger-mode-color);
+    padding: 40px;
+    border-style: none;
+    font-weight: bold;
+}
+
+#finish {
+    background-color: var(--finish-mode-color);
+    padding: 40px;
+    border-style: none;
+    font-weight: bold;
+}
+
+#selected-race-mode h3 {
+    width: fit-content;
+    color: white;
+    border-bottom: 20px solid;
+}
+
+p {
+    color: white
+}
+
+#end-session {
     background-color: yellow;
+    padding: 30px;
+    border-style: none;
+    font-weight: bold;
 }

@@ -5,12 +5,13 @@ import { RACE_DURATION_MS } from "../config.js";
 
 export function registerSafetyHandlers() {
     safetyNamespace.on('connection', (socket) => {
-        socket.emit('initialData', getRaceControlView(), sessions);
+        socket.emit('initialData', getRaceControlView(), sessions, getRaceMode());
         socket.on('startRace', () => {
             setRaceControlView(RaceControlView.running);
             setRaceMode(RaceMode.safe);
             startNextSession();
             socket.emit('startRace');
+            socket.emit('changeRaceMode', getRaceMode())
             flagNamespace.emit('changeRaceMode', getRaceMode());
             leaderboardNamespace.emit('changeRaceMode', getRaceMode());
             observerNamespace.emit('raceRunning', getCurrentSession()?.drivers);
