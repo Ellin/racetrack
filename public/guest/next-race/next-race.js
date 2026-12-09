@@ -1,6 +1,9 @@
+import { addFullscreenBtn } from "/shared/shared.js";
+
 const nextRaceSocket = io("/next-race");
 
 setSocketListeners(nextRaceSocket)
+addFullscreenBtn();
 
 function setSocketListeners(socket) {
   socket.on("nextRaceDisplay", (sessions) => {

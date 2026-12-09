@@ -1,5 +1,6 @@
 import { RaceMode } from "/shared/constants.js";
 import { Countdown } from "../race-countdown/race-countdown.js";
+import { addFullscreenBtn } from "/shared/shared.js";
 
 const countdown = new Countdown(0, render);
 const leaderboardSocket = io("/leader-board");
@@ -8,6 +9,8 @@ setSocketListeners(leaderboardSocket);
 // HTML Elements
 const flagEl = document.body.querySelector('.flag-block');
 const leaderboard = document.body.querySelector('tbody');
+
+addFullscreenBtn();
 
 function setSocketListeners(socket) {
     socket.on('connect', () => {
@@ -106,3 +109,4 @@ function render(time) {
 
     document.querySelector('.timer').textContent = `${format(time.minutes)}:${format(time.seconds)}`;
 }
+

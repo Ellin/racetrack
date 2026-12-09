@@ -1,5 +1,8 @@
+import { addFullscreenBtn } from "/shared/shared.js";
+
 const countdownSocket = io("/race-countdown");
 setSocketListeners(countdownSocket);
+addFullscreenBtn();
 
 function setSocketListeners(socket) {
     socket.on('connect', () => {

@@ -21,3 +21,22 @@
 body {
     font-family: sans-serif;
 }
+
+.hidden {
+    display: none;
+}
+
+/* FULL SCREEN BUTTON */
+.fullscreen-btn {
+    background-color: white;
+    border: 1px solid black;
+    padding: 5px 10px;
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    transition: 0.2s;
+}
+
+.fullscreen-btn:hover {
+    background-color: var(--blue-highlight-color);
+}
