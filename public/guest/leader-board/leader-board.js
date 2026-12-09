@@ -1,9 +1,10 @@
 import { RaceMode } from "/shared/constants.js";
-import { Countdown } from "../race-countdown/race-countdown.js";
+import { Countdown } from "../../shared/countdown.js";
 import { addFullscreenBtn } from "/shared/shared.js";
 
-const countdown = new Countdown(0, render);
 const leaderboardSocket = io("/leader-board");
+const countdown = new Countdown(0, render);
+
 setSocketListeners(leaderboardSocket);
 
 // HTML Elements
@@ -35,7 +36,7 @@ function setSocketListeners(socket) {
     })
 
     socket.on('updateCountdown', (remainingTime, running) => {
-        countdown.remainingTime = remainingTime
+        countdown.remainingTime = remainingTime;
         if (!running) {
             countdown.stop();
             return;

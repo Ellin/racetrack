@@ -4,7 +4,7 @@ import { getCurrentSession, getCurrentDrivers, getRemainingTime, isRaceRunning }
 export function registerObserverHandlers() {
     observerNamespace.on('connection', (socket) => {
         socket.emit('init', getCurrentSession()?.drivers);
-        socket.emit('updateCountdown', getRemainingTime(), isRaceRunning());
+        
 
         socket.on('lap', (carId) => {
             if (!isRaceRunning()) {
