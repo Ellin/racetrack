@@ -43,6 +43,7 @@ export function registerSafetyHandlers() {
 
             setEndTime(null);
             countdownNamespace.emit('updateCountdown', getRemainingTime(), isRaceRunning());
+            leaderboardNamespace.emit('updateCountdown', getRemainingTime(), isRaceRunning());
         })
     })
     nextRaceNamespace.on("connection", (socket) => {
@@ -65,6 +66,7 @@ function startCountdown() {
     setEndTime(Date.now() + RACE_DURATION_MS);
     setTimeout(endRace, RACE_DURATION_MS);
     countdownNamespace.emit('updateCountdown', getRemainingTime(), isRaceRunning());
+    leaderboardNamespace.emit('updateCountdown', getRemainingTime(), isRaceRunning());
 }
 
 function endRace() {
