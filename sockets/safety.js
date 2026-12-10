@@ -1,4 +1,4 @@
-import { safetyNamespace, nextRaceNamespace, flagNamespace, leaderboardNamespace, countdownNamespace, observerNamespace } from "./io.js";
+import { safetyNamespace, nextRaceNamespace, flagNamespace, leaderboardNamespace, countdownNamespace, observerNamespace, receptionistNamespace } from "./io.js";
 import { sessions, startNextSession, endSession, getRaceMode, setRaceMode, getRaceControlView, setRaceControlView, setEndTime, getRemainingTime, isRaceRunning, getCurrentSession, getCurrentDrivers } from "../state.js";
 import { RaceMode, RaceControlView } from "../shared/constants.js";
 import { RACE_DURATION_MS } from "../config.js";
@@ -10,6 +10,7 @@ export function registerSafetyHandlers() {
             setRaceControlView(RaceControlView.running);
             setRaceMode(RaceMode.safe);
             startNextSession();
+            receptionistNamespace.emit("updateSessions", sessions)
             socket.emit('startRace');
             socket.emit('changeRaceMode', getRaceMode())
             flagNamespace.emit('changeRaceMode', getRaceMode());
@@ -28,7 +29,7 @@ export function registerSafetyHandlers() {
 
             if (getRaceMode() === RaceMode.finish) {
                 setRaceControlView(RaceControlView.finished);
-                socket.emit('raceFinished');
+                socket.emit('raceFinished', getRaceMode());
             }
         })
         socket.on('endSession', () => {
@@ -43,6 +44,7 @@ export function registerSafetyHandlers() {
 
             setEndTime(null);
             countdownNamespace.emit('updateCountdown', getRemainingTime(), isRaceRunning());
+            nextRaceNamespace.emit("nextRaceDisplay", sessions)
             leaderboardNamespace.emit('updateCountdown', getRemainingTime(), isRaceRunning());
         })
     })
@@ -75,5 +77,5 @@ function endRace() {
     setRaceControlView(RaceControlView.finished);
     flagNamespace.emit('changeRaceMode', getRaceMode());
     leaderboardNamespace.emit('changeRaceMode', getRaceMode());
-    safetyNamespace.emit('raceFinished');
+    safetyNamespace.emit('raceFinished', getRaceMode());
 }

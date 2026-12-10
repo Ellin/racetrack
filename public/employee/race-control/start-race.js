@@ -13,7 +13,6 @@ const endSessionView = document.body.querySelector('.end-session-view');
 const selectedRaceMode = document.body.querySelector('#selected-race-mode')
 
 setEventListeners();
-
 function setSocketListeners(socket) {
     socket.on('connect', () => {
         alert("connected");
@@ -27,6 +26,10 @@ function setSocketListeners(socket) {
     socket.on('disconnect', () => {
         alert('disconnected');
         hideControlViews();
+    })
+
+    socket.on("updateSessions", (sessions) => {
+        displayNextRaceData(sessions)
     })
 
     socket.on('initialData', (raceControlView, sessions, raceMode) => {
@@ -43,12 +46,11 @@ function setSocketListeners(socket) {
         console.log(newMode);
     })
 
-    socket.on('raceFinished', () => {
-        displayEndSessionView();
+    socket.on('raceFinished', (newMode) => {
+        displayEndSessionView(newMode);
     })
 
     socket.on('endSession', (sessions) => {
-
         displayNextRaceData(sessions);
     })
 }
@@ -81,14 +83,14 @@ function setEventListeners() {
 }
 
 function updateFlagDisplay(raceMode) {
-    // document.body.dataset.raceMode = raceMode
     selectedRaceMode.innerHTML = `<h3 class="${raceMode}">Race mode: ${raceMode}</h3>`
 }
+
 // displayControlView shows the correct race control interface view
 function displayControlView(raceControlView, sessions, raceMode) {
     switch (raceControlView) {
         case RaceControlView.waiting:
-            displayNextRaceData(sessions,);
+            displayNextRaceData(sessions);
             break;
         case RaceControlView.running:
             displayRaceModeView(raceMode);
@@ -137,11 +139,9 @@ function displayNextRaceData(sessions) {
     const headerRow = document.createElement("tr")
 
     const driverHeader = document.createElement("th")
-    // driverHeader.classList.add("driver-header")
     driverHeader.textContent = "Driver"
 
     const carHeader = document.createElement("th")
-    // carHeader.classList.add("car-header")
     carHeader.textContent = "Car"
     const raceTableHeader = document.createElement("div")
     raceTableHeader.classList.add("race-table-header")

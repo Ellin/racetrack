@@ -1,0 +1,46 @@
+body {
+  background-color: var(--dark-bg-color);
+  padding: 15px;
+  /* color: white; */
+}
+
+.next-race {
+  margin: 20px;
+  color: white;
+}
+
+h1 {
+  border-bottom: 1px solid white;
+  width: fit-content
+}
+
+h2 {
+  padding: 20px 0 0 0;
+  border-bottom: 1px solid white;
+  width: fit-content;
+}
+
+.next-race {
+  padding: 0 100px;
+}
+
+@media (min-width: 600px) {
+  .nex-race {
+    padding: 0 20%;
+  }
+
+}
+
+.next-race-table-header {
+  display: flex;
+  gap: 30px;
+  margin: 15px 0;
+  border-bottom: 1px solid white;
+}
+
+.driver-detail-row {
+  display: flex;
+  height: 30px;
+  justify-content: space-between;
+  align-items: center;
+}

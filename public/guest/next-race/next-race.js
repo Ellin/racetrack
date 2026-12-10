@@ -6,6 +6,9 @@ setSocketListeners(nextRaceSocket)
 addFullscreenBtn();
 
 function setSocketListeners(socket) {
+  socket.on("connect", () => {
+    alert("connected")
+  })
   socket.on("nextRaceDisplay", (sessions) => {
     displayNextRaceData(sessions)
   })
@@ -14,7 +17,7 @@ function setSocketListeners(socket) {
 const nextRace = document.querySelector('.next-race')
 
 function displayNextRaceData(sessions) {
-
+  nextRace.replaceChildren()
   if (sessions.length === 0) {
     nextRace.innerHTML = `<p>No upcoming sessions.</p>`;
     return;
@@ -40,13 +43,14 @@ function displayNextRaceData(sessions) {
 
   const carHeader = document.createElement("th")
   carHeader.textContent = "Car"
-
+  headerRow.classList.add("next-race-table-header")
   headerRow.append(driverHeader, carHeader)
   sessionTable.appendChild(headerRow)
 
   // Build and display table of next race data showing the driver names and their car numbers
   drivers.forEach((driver) => {
     const row = document.createElement("tr");
+    row.classList.add("driver-detail-row")
     sessionTable.appendChild(row);
 
     const driverCell = document.createElement("td");
