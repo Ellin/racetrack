@@ -13,8 +13,6 @@ export function registerReceptionistHandlers() {
             sessions.push(newRace)
             raceId++
             receptionistNamespace.emit("updateSessions", sessions)
-            safetyNamespace.emit("updateSessions", sessions)
-            nextRaceNamespace.emit("nextRaceDisplay", sessions)
         })
         receptionistSocket.on("deleteSession", (raceId) => {
             const index = sessions.findIndex((session) => session.id === raceId)
