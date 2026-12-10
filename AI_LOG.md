@@ -10,6 +10,11 @@
 - **Changed or rejected:** what you changed or threw away, and why.
 ```
 ------------------------------------------------------------------------
+## 8. Fullscreen mode
+- **Asked:** How to launch fullscreen mode with JS.
+- **Kept:** Use of `fullscreenchange` event.
+- **Changed or rejected:** AI examples used if statements with separate adding and removal of the `hidden` class when the fullscreen button is clicked. I decided to use `toggle` instead, which seemed like a natural use case for a button toggling the fullscreen mode, and it also reduced the lines of code.
+
 ## 7. Styling tables
 - **Asked:** How to change the width of table columns?
 - **Kept:** Use of `colgroup` HTML element to specify columns for styling.
