@@ -10,6 +10,11 @@
 - **Changed or rejected:** what you changed or threw away, and why.
 ```
 ------------------------------------------------------------------------
+## 9. CSS Checkerboard Finish Flag
+
+- **Asked:** How to display a checkered Finish flag with `repeating-conic-gradient()` in CSS
+- **Kept:** Use of 'repeating-conic-gradient()' for shared `--finish-flag` CSS variable.
+
 ## 8. Fullscreen mode
 - **Asked:** How to launch fullscreen mode with JS.
 - **Kept:** Use of `fullscreenchange` event.
