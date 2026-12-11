@@ -77,13 +77,17 @@ function setEventListeners() {
     })
 
     document.querySelector("#end-session").addEventListener("click", () => {
-        document.querySelector("h3").classList.add("hidden")
+        selectedRaceMode.innerHTML = ""
         safetySocket.emit('endSession');
     })
 }
 
 function updateFlagDisplay(raceMode) {
-    selectedRaceMode.innerHTML = `<h3 class="${raceMode}">Race mode: ${raceMode}</h3>`
+    selectedRaceMode.innerHTML = `
+    <div class="${raceMode}">
+        Race mode: ${raceMode}
+       <div class="mode-underline"></div>
+    </div>`
 }
 
 // displayControlView shows the correct race control interface view

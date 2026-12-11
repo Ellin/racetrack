@@ -2,7 +2,7 @@
     --safe-mode-color: rgb(59, 221, 0);
     --hazard-mode-color: rgb(255, 238, 0);
     --danger-mode-color: red;
-    --finish-mode-color: white;
+    /* --finish-mode-color: white; */
     /* TODO: Change to checkboard pattern*/
 }
 
@@ -19,5 +19,5 @@
 }
 
 [data-race-mode="finish"] {
-    background-color: var(--finish-mode-color);
+    background: var(--finish-flag);
 }

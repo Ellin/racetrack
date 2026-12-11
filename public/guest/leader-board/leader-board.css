@@ -22,7 +22,8 @@ body {
     align-items: center;
 }
 
-h1, h2 {
+h1,
+h2 {
     font-size: 36px;
 }
 
@@ -46,18 +47,20 @@ h1, h2 {
 table {
     margin-top: 25px;
     width: 100%;
-    background-color:rgb(153, 141, 206);
+    background-color: rgb(153, 141, 206);
 }
 
 thead {
-    font-size:24px;
+    font-size: 24px;
 }
 
-thead, tbody {
+thead,
+tbody {
     background-color: white;
 }
 
-th, td {
+th,
+td {
     padding: 10px;
 }
 
@@ -66,15 +69,20 @@ tbody {
     font-weight: bold;
 }
 
-.rank, .car {
+.rank,
+.car {
     width: 100px;
 }
 
-.lap, .fastest-time {
+.lap,
+.fastest-time {
     width: 200px;
 }
 
-.rank, .car, .lap, .fastest-time {
+.rank,
+.car,
+.lap,
+.fastest-time {
     text-align: center;
 }
 
@@ -82,10 +90,15 @@ tbody {
     background-color: yellow;
 }
 
-.car, .fastest-time {
+.car,
+.fastest-time {
     background-color: var(--safe-mode-color);
 }
 
 .driver {
     text-align: left;
+}
+
+.flag-block[data-race-mode="finish"] {
+    background: var(--finish-flag);
 }
