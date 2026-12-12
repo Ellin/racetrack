@@ -37,7 +37,6 @@ h2 {
     .start-race-view {
         padding: 0 20%;
     }
-
 }
 
 .race-table-header {
@@ -127,4 +126,15 @@ p {
 
 .danger .mode-underline {
     background: var(--danger-mode-color);
+}
+
+@media (max-width: 600px) {
+    .race-control-modes {
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    .race-control-modes button {
+        width: 45%;
+    }
 }
