@@ -4,6 +4,7 @@ setSocketListeners(observerSocket);
 setupKeyForm(observerSocket);
 
 // HTML Elements
+const contentDiv = document.body.querySelector('.content');
 const controlsDiv = document.body.querySelector('.controls');
 
 setEventListeners();
@@ -34,7 +35,7 @@ function setSocketListeners(socket) {
 // showControls takes an array of the cars in the race and
 // renders lap tracking buttons for each car.
 function showControls(drivers) {
-    controlsDiv.classList.remove('hidden');
+    contentDiv.classList.remove('hidden');
     controlsDiv.innerHTML = ""; // If connection is lost without a page refresh, don't want duplicate rendering
 
     if (!drivers) {
