@@ -14,8 +14,7 @@ function setSocketListeners(socket) {
   })
 
   socket.on('connect_error', (err) => {
-    console.log(err.message);
-    return
+    alert(err.message);
   })
 
   socket.on('updateSessions', (updatedSessions) => {

@@ -20,7 +20,7 @@ function setSocketListeners(socket) {
     })
 
     socket.on('connect_error', (err) => {
-        console.log(err.message); // TO DO: Show user friendly error
+        alert(err.message);
     })
 
     socket.on('disconnect', () => {

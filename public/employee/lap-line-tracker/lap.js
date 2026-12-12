@@ -14,12 +14,12 @@ function setSocketListeners(socket) {
         document.body.querySelector('.key-form').classList.add('hidden');       
     })
 
-    socket.on('init', (drivers) => {
-        showControls(drivers);
+    socket.on('connect_error', (err) => {
+        alert(err.message);
     })
 
-    socket.on('connect_error', (err) => {
-        console.log(err.message); // TO DO: Show user friendly error
+    socket.on('init', (drivers) => {
+        showControls(drivers);
     })
 
     socket.on('raceRunning', (drivers) => {
