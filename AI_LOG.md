@@ -10,6 +10,11 @@
 - **Changed or rejected:** what you changed or threw away, and why.
 ```
 ------------------------------------------------------------------------
+## 10. Write ngrok docs
+- **Asked:** Write documentation for setting up ngrok.
+- **Kept:** Most of the structure and text.
+- **Changed or rejected:** Changed the linked URLs and some of the setup steps to reflect what I actually used to set up ngrok and start the server.
+
 ## 9. CSS Checkerboard Finish Flag
 
 - **Asked:** How to display a checkered Finish flag with `repeating-conic-gradient()` in CSS
