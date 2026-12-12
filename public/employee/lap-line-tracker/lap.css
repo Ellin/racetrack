@@ -1,14 +1,52 @@
-.hidden {
+body {
+    background-color: var(--dark-bg-color);
+    width: 100vw;
+}
+
+
+
+h1 {
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+.content {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+.content.hidden {
     display: none;
 }
 
+.controls {
+    display: flex;
+    justify-content: center;
+    align-content: center;
+    flex: 1;
+    padding: 25px;
+    width: 100vw;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+
 .lap-btn {
-    background-color: pink;
-    width: 300px;
+    background-color: rgb(124, 255, 31);
+    width: 28%;
     aspect-ratio: 1;
-    font-size: 46px;
+    font-size: 64px;
 }
 
 .lap-btn:disabled {
     background-color: grey;
+}
+
+@media (orientation: landscape) {
+    .lap-btn {
+        height: 30%;
+        width: auto;
+    }
 }
