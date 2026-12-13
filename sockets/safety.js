@@ -17,6 +17,7 @@ export function registerSafetyHandlers() {
             leaderboardNamespace.emit('changeRaceMode', getRaceMode());
             observerNamespace.emit('raceRunning', getCurrentSession()?.drivers);
             leaderboardNamespace.emit('startRace', getCurrentDrivers());
+            nextRaceNamespace.emit("nextRaceDisplay", sessions)
             startCountdown();
         });
         socket.on('changeRaceMode', (newMode) => {
@@ -44,7 +45,6 @@ export function registerSafetyHandlers() {
 
             setEndTime(null);
             countdownNamespace.emit('updateCountdown', getRemainingTime(), isRaceRunning());
-            nextRaceNamespace.emit("nextRaceDisplay", sessions)
             leaderboardNamespace.emit('updateCountdown', getRemainingTime(), isRaceRunning());
         })
     })

@@ -29,6 +29,8 @@ function setSocketListeners(socket) {
     })
 
     socket.on("updateSessions", (sessions) => {
+        if (!raceModeView.classList.contains("hidden")) return
+        if (!endSessionView.classList.contains("hidden")) return
         displayNextRaceData(sessions)
     })
 
