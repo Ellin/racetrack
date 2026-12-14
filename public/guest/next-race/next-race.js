@@ -36,7 +36,9 @@ function displayNextRaceData(sessions) {
   const sessionTable = document.createElement("table");
   nextRace.appendChild(sessionTable);
 
+  const tableHeader = document.createElement("thead")
   const headerRow = document.createElement("tr")
+  tableHeader.appendChild(headerRow)
 
   const driverHeader = document.createElement("th")
   driverHeader.textContent = "Driver"
@@ -45,7 +47,7 @@ function displayNextRaceData(sessions) {
   carHeader.textContent = "Car"
   headerRow.classList.add("next-race-table-header")
   headerRow.append(driverHeader, carHeader)
-  sessionTable.appendChild(headerRow)
+  sessionTable.appendChild(tableHeader)
 
   // Build and display table of next race data showing the driver names and their car numbers
   drivers.forEach((driver) => {
