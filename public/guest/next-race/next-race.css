@@ -3,13 +3,17 @@ body {
   padding: 15px;
   display: flex;
   justify-content: center;
-  /* color: white; */
+  width: 100vw;
 }
 
 .next-race {
   margin: 0;
   color: white;
-  font-size: x-large;
+  display: flex;
+  gap: 100px;
+  flex-direction: column;
+  align-items: center;
+  font-size: clamp(30px, 3vw, 130px);
 }
 
 h1 {
@@ -18,30 +22,25 @@ h1 {
 }
 
 h2 {
-  padding: 20px 0 0 0;
+  margin: 60px 0;
   border-bottom: 1px solid white;
   width: fit-content;
-}
-
-
-@media (min-width: 600px) {
-  .next-race {
-    padding: 0 20%;
-  }
+  text-align: center;
 
 }
 
-.next-race-table-header {
-  display: flex;
-  gap: 30px;
+th {
   margin: 30px 0;
   border-bottom: 1px solid white;
 }
 
 .driver-detail-row {
-  display: flex;
   height: 30px;
-  justify-content: space-between;
-  align-items: center;
   padding: 0 0 40px;
+}
+
+td,
+th {
+  padding: 1vh 12vh 1vh 0;
+  text-align: center;
 }
