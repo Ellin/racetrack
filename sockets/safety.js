@@ -32,9 +32,6 @@ export function registerSafetyHandlers() {
             emitUpdateCountdown();
         })
     })
-    nextRaceNamespace.on("connection", (socket) => {
-        socket.emit("nextRaceDisplay", sessions)
-    })
 }
 
 function startRace() {
