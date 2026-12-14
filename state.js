@@ -27,6 +27,10 @@ export function getCurrentSession() {
     return currentSession;
 }
 
+export function getNextSession() {
+    return sessions[0] ?? null;
+}
+
 export function getCurrentDrivers() {
     return currentSession?.drivers.filter((driver) => !!driver.name);
 }

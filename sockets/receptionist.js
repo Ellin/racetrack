@@ -1,5 +1,5 @@
 import { receptionistNamespace, safetyNamespace, nextRaceNamespace } from "./io.js"
-import { sessions } from "../state.js";
+import { sessions, getNextSession } from "../state.js";
 import { Driver } from "../driver.js";
 
 let raceId = 1
@@ -20,7 +20,7 @@ export function registerReceptionistHandlers() {
 
             sessions.splice(index, 1)
             receptionistSocket.emit("updateSessions", sessions)
-            safetyNamespace.emit("updateSessions", sessions)
+            safetyNamespace.emit("updateSessions", getNextSession())
             nextRaceNamespace.emit("nextRaceDisplay", sessions)
         })
         receptionistSocket.on("addDriver", ({ raceId, name }) => {
@@ -41,7 +41,7 @@ export function registerReceptionistHandlers() {
                 return
             }
             receptionistSocket.emit("updateSessions", sessions)
-            safetyNamespace.emit("updateSessions", sessions)
+            safetyNamespace.emit("updateSessions", getNextSession())
             nextRaceNamespace.emit("nextRaceDisplay", sessions)
         })
         receptionistSocket.on("deleteDriver", ({ raceId, name }) => {
@@ -54,7 +54,7 @@ export function registerReceptionistHandlers() {
             if (index === -1 || race.drivers[index].name === "") return
             race.drivers[index].deleteDriver()
             receptionistSocket.emit("updateSessions", sessions)
-            safetyNamespace.emit("updateSessions", sessions)
+            safetyNamespace.emit("updateSessions", getNextSession())
             nextRaceNamespace.emit("nextRaceDisplay", sessions)
         })
 
@@ -81,7 +81,7 @@ export function registerReceptionistHandlers() {
             })
             race.drivers = drivers
             receptionistSocket.emit("updateSessions", sessions)
-            safetyNamespace.emit("updateSessions", sessions)
+            safetyNamespace.emit("updateSessions", getNextSession())
             nextRaceNamespace.emit("nextRaceDisplay", sessions)
         })
     })

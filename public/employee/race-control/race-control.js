@@ -29,15 +29,14 @@ function setSocketListeners(socket) {
         selectedRaceMode.innerHTML = "";
     })
 
-    socket.on("updateSessions", (sessions) => {
+    socket.on("updateSessions", (nextSession) => {
         if (!raceModeView.classList.contains("hidden")) return
         if (!endSessionView.classList.contains("hidden")) return
-        displayNextRaceData(sessions)
+        displayNextRaceData(nextSession)
     })
 
-    socket.on('initialData', (raceControlView, sessions, raceMode) => {
-        console.log("raceControlView:", raceControlView, "sessions:", sessions);
-        displayControlView(raceControlView, sessions, raceMode);
+    socket.on('initialData', (raceControlView, nextSession, raceMode) => {
+        displayControlView(raceControlView, nextSession, raceMode);
         updateFlagDisplay(raceMode);
     })
 
@@ -54,8 +53,8 @@ function setSocketListeners(socket) {
         displayEndSessionView(newMode);
     })
 
-    socket.on('sessionEnded', (sessions) => {
-        displayNextRaceData(sessions);
+    socket.on('sessionEnded', (nextSession) => {
+        displayNextRaceData(nextSession);
     })
 }
 
@@ -95,10 +94,10 @@ function updateFlagDisplay(raceMode) {
 }
 
 // displayControlView shows the correct race control interface view
-function displayControlView(raceControlView, sessions, raceMode) {
+function displayControlView(raceControlView, nextSession, raceMode) {
     switch (raceControlView) {
         case RaceControlView.waiting:
-            displayNextRaceData(sessions);
+            displayNextRaceData(nextSession);
             break;
         case RaceControlView.running:
             displayRaceModeView(raceMode);
@@ -120,19 +119,18 @@ function hideControlViews() {
 // displayNextRaceData constructs and displays the next race view,
 // showing the upcoming race data along with a start race button.
 
-function displayNextRaceData(sessions) {
+function displayNextRaceData(nextSession) {
     hideControlViews();
     startRaceView.classList.remove('hidden');
     startRaceView.innerHTML = '';
 
-    if (sessions.length === 0) {
+    if (!nextSession) {
         startRaceView.innerHTML = `<p>No upcoming sessions.</p>`;
         return;
     }
 
-    const session = sessions[0];
-    const raceId = session.id;
-    const drivers = session.drivers.filter((driver) => driver.name !== "")
+    const raceId = nextSession.id;
+    const drivers = nextSession.drivers.filter((driver) => driver.name !== "")
 
     console.log(raceId, drivers);
 
