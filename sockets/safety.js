@@ -26,7 +26,7 @@ export function registerSafetyHandlers() {
             changeRaceMode(RaceMode.danger);
 
             observerNamespace.emit('sessionEnded');
-            safetyNamespace.emit('endSession', sessions);
+            safetyNamespace.emit('sessionEnded', sessions);
 
             setEndTime(null);
             emitUpdateCountdown();

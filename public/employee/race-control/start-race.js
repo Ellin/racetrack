@@ -54,7 +54,7 @@ function setSocketListeners(socket) {
         displayEndSessionView(newMode);
     })
 
-    socket.on('endSession', (sessions) => {
+    socket.on('sessionEnded', (sessions) => {
         displayNextRaceData(sessions);
     })
 }
