@@ -26,17 +26,18 @@ function setSocketListeners(socket) {
     socket.on('disconnect', () => {
         alert('disconnected');
         hideControlViews();
+        selectedRaceMode.innerHTML = "";
     })
 
-    socket.on("updateSessions", (sessions) => {
+    socket.on("updateSessions", (nextSession) => {
         if (!raceModeView.classList.contains("hidden")) return
         if (!endSessionView.classList.contains("hidden")) return
-        displayNextRaceData(sessions)
+        displayNextRaceData(nextSession)
     })
 
-    socket.on('initialData', (raceControlView, sessions, raceMode) => {
-        console.log("raceControlView:", raceControlView, "sessions:", sessions);
-        displayControlView(raceControlView, sessions, raceMode);
+    socket.on('initialData', (raceControlView, nextSession, raceMode) => {
+        displayControlView(raceControlView, nextSession);
+        updateFlagDisplay(raceMode);
     })
 
     socket.on('startRace', () => {
@@ -45,15 +46,14 @@ function setSocketListeners(socket) {
 
     socket.on('changeRaceMode', (newMode) => {
         updateFlagDisplay(newMode)
-        console.log(newMode);
     })
 
-    socket.on('raceFinished', (newMode) => {
-        displayEndSessionView(newMode);
+    socket.on('raceFinished', () => {
+        displayEndSessionView();
     })
 
-    socket.on('endSession', (sessions) => {
-        displayNextRaceData(sessions);
+    socket.on('sessionEnded', (nextSession) => {
+        displayNextRaceData(nextSession);
     })
 }
 
@@ -93,16 +93,16 @@ function updateFlagDisplay(raceMode) {
 }
 
 // displayControlView shows the correct race control interface view
-function displayControlView(raceControlView, sessions, raceMode) {
+function displayControlView(raceControlView, nextSession) {
     switch (raceControlView) {
         case RaceControlView.waiting:
-            displayNextRaceData(sessions);
+            displayNextRaceData(nextSession);
             break;
         case RaceControlView.running:
-            displayRaceModeView(raceMode);
+            displayRaceModeView();
             break;
         case RaceControlView.finished:
-            displayEndSessionView(raceMode);
+            displayEndSessionView();
             break;
         default:
             alert('something went wrong');
@@ -118,19 +118,18 @@ function hideControlViews() {
 // displayNextRaceData constructs and displays the next race view,
 // showing the upcoming race data along with a start race button.
 
-function displayNextRaceData(sessions) {
+function displayNextRaceData(nextSession) {
     hideControlViews();
     startRaceView.classList.remove('hidden');
     startRaceView.innerHTML = '';
 
-    if (sessions.length === 0) {
+    if (!nextSession) {
         startRaceView.innerHTML = `<p>No upcoming sessions.</p>`;
         return;
     }
 
-    const session = sessions[0];
-    const raceId = session.id;
-    const drivers = session.drivers.filter((driver) => driver.name !== "")
+    const raceId = nextSession.id;
+    const drivers = nextSession.drivers.filter((driver) => driver.name !== "")
 
     console.log(raceId, drivers);
 
@@ -173,14 +172,12 @@ function displayNextRaceData(sessions) {
     startRaceView.appendChild(startRaceBtn);
 }
 
-function displayRaceModeView(raceMode) {
+function displayRaceModeView() {
     hideControlViews();
     raceModeView.classList.remove('hidden');
-    updateFlagDisplay(raceMode)
 }
 
-function displayEndSessionView(raceMode) {
+function displayEndSessionView() {
     hideControlViews();
     endSessionView.classList.remove('hidden');
-    updateFlagDisplay(raceMode)
 }

@@ -13,7 +13,7 @@ router.get('/front-desk', (req, res) => {
 
 // Race Control
 router.get('/race-control', (req, res) => {
-    res.sendFile(path.join(publicDir, 'employee/race-control/start-race.html'));
+    res.sendFile(path.join(publicDir, 'employee/race-control/race-control.html'));
 });
 
 // Lap-line Tracker
