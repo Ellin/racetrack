@@ -36,7 +36,7 @@ function setSocketListeners(socket) {
     })
 
     socket.on('initialData', (raceControlView, nextSession, raceMode) => {
-        displayControlView(raceControlView, nextSession, raceMode);
+        displayControlView(raceControlView, nextSession);
         updateFlagDisplay(raceMode);
     })
 
@@ -46,11 +46,10 @@ function setSocketListeners(socket) {
 
     socket.on('changeRaceMode', (newMode) => {
         updateFlagDisplay(newMode)
-        console.log(newMode);
     })
 
-    socket.on('raceFinished', (newMode) => {
-        displayEndSessionView(newMode);
+    socket.on('raceFinished', () => {
+        displayEndSessionView();
     })
 
     socket.on('sessionEnded', (nextSession) => {
@@ -94,16 +93,16 @@ function updateFlagDisplay(raceMode) {
 }
 
 // displayControlView shows the correct race control interface view
-function displayControlView(raceControlView, nextSession, raceMode) {
+function displayControlView(raceControlView, nextSession) {
     switch (raceControlView) {
         case RaceControlView.waiting:
             displayNextRaceData(nextSession);
             break;
         case RaceControlView.running:
-            displayRaceModeView(raceMode);
+            displayRaceModeView();
             break;
         case RaceControlView.finished:
-            displayEndSessionView(raceMode);
+            displayEndSessionView();
             break;
         default:
             alert('something went wrong');
