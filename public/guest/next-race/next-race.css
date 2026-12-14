@@ -26,6 +26,7 @@ h2 {
   border-bottom: 1px solid white;
   width: fit-content;
   text-align: center;
+  color: rgb(197, 210, 121);
 
 }
 
@@ -37,6 +38,11 @@ th {
 .driver-detail-row {
   height: 30px;
   padding: 0 0 40px;
+  color: rgb(185, 231, 225);
+}
+
+thead {
+  color: rgb(150, 209, 102);
 }
 
 td,
