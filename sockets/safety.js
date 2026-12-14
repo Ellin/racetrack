@@ -17,20 +17,19 @@ export function registerSafetyHandlers() {
             if (getRaceMode() === RaceMode.finish) {
                 setRaceControlView(RaceControlView.finished);
                 safetyNamespace.emit('raceFinished', getRaceMode());
+                emitUpdateCountdown();
             }
         })
         socket.on('endSession', () => {
             endSession();
+            setRaceControlView(RaceControlView.waiting);
             changeRaceMode(RaceMode.danger);
 
             observerNamespace.emit('sessionEnded');
-
-            setRaceControlView(RaceControlView.waiting);
             safetyNamespace.emit('endSession', sessions);
 
             setEndTime(null);
-            countdownNamespace.emit('updateCountdown', getRemainingTime(), isRaceRunning());
-            leaderboardNamespace.emit('updateCountdown', getRemainingTime(), isRaceRunning());
+            emitUpdateCountdown();
         })
     })
     nextRaceNamespace.on("connection", (socket) => {
@@ -71,6 +70,10 @@ function changeRaceMode(newMode) {
 function startCountdown() {
     setEndTime(Date.now() + RACE_DURATION_MS);
     setTimeout(endRace, RACE_DURATION_MS);
+    emitUpdateCountdown();
+}
+
+function emitUpdateCountdown() {
     countdownNamespace.emit('updateCountdown', getRemainingTime(), isRaceRunning());
     leaderboardNamespace.emit('updateCountdown', getRemainingTime(), isRaceRunning());
 }
