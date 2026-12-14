@@ -8,6 +8,7 @@ export let sessions = []
 let currentSession = null;
 let raceMode = RaceMode.danger;
 let endTime = null;
+let timeoutId = null;
 
 
 // Views
@@ -49,6 +50,14 @@ export function setRaceMode(newMode) {
 
 export function setRaceControlView(newView) {
     raceControlView = newView;
+}
+
+export function getTimeoutId() {
+    return timeoutId;
+}
+
+export function setTimeoutId(id) {
+    timeoutId = id;
 }
 
 export function setEndTime(time) {
