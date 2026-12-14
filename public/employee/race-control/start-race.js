@@ -26,6 +26,7 @@ function setSocketListeners(socket) {
     socket.on('disconnect', () => {
         alert('disconnected');
         hideControlViews();
+        selectedRaceMode.innerHTML = "";
     })
 
     socket.on("updateSessions", (sessions) => {
@@ -37,6 +38,7 @@ function setSocketListeners(socket) {
     socket.on('initialData', (raceControlView, sessions, raceMode) => {
         console.log("raceControlView:", raceControlView, "sessions:", sessions);
         displayControlView(raceControlView, sessions, raceMode);
+        updateFlagDisplay(raceMode);
     })
 
     socket.on('startRace', () => {
@@ -173,14 +175,12 @@ function displayNextRaceData(sessions) {
     startRaceView.appendChild(startRaceBtn);
 }
 
-function displayRaceModeView(raceMode) {
+function displayRaceModeView() {
     hideControlViews();
     raceModeView.classList.remove('hidden');
-    updateFlagDisplay(raceMode)
 }
 
-function displayEndSessionView(raceMode) {
+function displayEndSessionView() {
     hideControlViews();
     endSessionView.classList.remove('hidden');
-    updateFlagDisplay(raceMode)
 }
