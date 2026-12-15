@@ -1,0 +1,132 @@
+body {
+  background-color: var(--dark-bg-color);
+  display: flex;
+  justify-content: center;
+  padding: clamp(10px, 2vw, 40px);
+}
+
+.history-display {
+  width: 100%;
+  max-width: 1400px;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(20px, 3vh, 45px);
+}
+
+.history-header {
+  text-align: center;
+}
+
+h1 {
+  font-size: clamp(2.5rem, 5vw, 6rem);
+  border-bottom: 1px solid white;
+  width: fit-content;
+  margin: 0 auto;
+}
+
+.history-count {
+  margin-top: clamp(10px, 2vh, 25px);
+  font-size: clamp(1.2rem, 2vw, 2rem);
+  color: rgb(197, 210, 121);
+}
+
+.history-empty {
+  font-size: clamp(1.2rem, 2.5vw, 2.5rem);
+  color: rgb(185, 231, 225);
+  text-align: center;
+}
+
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(20px, 3vh, 45px);
+}
+
+.race-card {
+  padding: clamp(15px, 2vw, 35px);
+  border: 1px solid rgb(153, 141, 206);
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.race-card-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.race-card-title {
+  font-size: clamp(1.6rem, 3vw, 3rem);
+  color: rgb(197, 210, 121);
+}
+
+.race-card-date {
+  font-size: clamp(0.9rem, 1.5vw, 1.5rem);
+  color: rgb(185, 231, 225);
+}
+
+.podium-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(10px, 1.5vw, 25px);
+  margin: clamp(15px, 2vh, 30px) 0;
+}
+
+.podium-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 2px solid currentColor;
+  font-size: clamp(0.9rem, 1.4vw, 1.6rem);
+}
+
+.podium-badge.place-1 {
+  color: #ffd700;
+}
+
+.podium-badge.place-2 {
+  color: #d8d8d8;
+}
+
+.podium-badge.place-3 {
+  color: #cd7f32;
+}
+
+.badge-driver {
+  color: white;
+  font-weight: bold;
+}
+
+.history-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: clamp(0.9rem, 1.4vw, 1.6rem);
+}
+
+.history-table th,
+.history-table td {
+  padding: clamp(6px, 1vw, 16px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.history-table thead {
+  color: rgb(150, 209, 102);
+  text-align: left;
+}
+
+.history-table .rank,
+.history-table .car,
+.history-table .laps,
+.history-table .fastest-lap {
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .history-table th,
+  .history-table td {
+    padding: 6px;
+  }
+}

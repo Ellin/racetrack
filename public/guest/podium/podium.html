@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/shared/styles.css">
+  <link rel="stylesheet" href="/guest/podium/podium.css">
+  <script src="/socket.io/socket.io.js" defer></script>
+  <script type="module" src="/guest/podium/podium.js" defer></script>
+  <title>Podium</title>
+</head>
+
+<body>
+  <main class="podium-display">
+    <header class="podium-header">
+      <h1>PODIUM</h1>
+      <p class="podium-race-label"></p>
+    </header>
+
+    <p class="podium-empty">Waiting for the first completed race...</p>
+    <div class="podium hidden"></div>
+  </main>
+</body>
+
+</html>

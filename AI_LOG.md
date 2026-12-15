@@ -10,6 +10,12 @@
 - **Changed or rejected:** what you changed or threw away, and why.
 ```
 ------------------------------------------------------------------------
+## 12. Race history and podium displays
+
+- **Asked:** Add a race history and podium feature without breaking what already worked.
+- **Kept:** In-memory results recorded once per finished race, new public `/podium` and `/race-history` pages fed by their own Socket.IO namespaces, DOM-based rendering with `textContent`, and the unchanged race-control flow.
+- **Changed or rejected:** Rejected writing results to disk and changing the existing leaderboard/timer code. History is scoped to the running server to avoid new failure modes, and both the checkered-flag and timer finish paths use one deduplicated recording helper.
+
 ## 11. Create helper for inserting table cells
 - **Asked:** Rewrite the leaderboard table creation to avoid using innerHTML (security risk).
 - **Kept:** A helper for inserting table cells for the leaderboard without using innerHTML.

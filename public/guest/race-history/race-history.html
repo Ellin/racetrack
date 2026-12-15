@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/shared/styles.css">
+  <link rel="stylesheet" href="/guest/race-history/race-history.css">
+  <script src="/socket.io/socket.io.js" defer></script>
+  <script type="module" src="/guest/race-history/race-history.js" defer></script>
+  <title>Race history</title>
+</head>
+
+<body>
+  <main class="history-display">
+    <header class="history-header">
+      <h1>RACE HISTORY</h1>
+      <p class="history-count"></p>
+    </header>
+
+    <p class="history-empty">No completed races yet.</p>
+    <div class="history-list"></div>
+  </main>
+</body>
+
+</html>
