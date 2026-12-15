@@ -52,7 +52,7 @@ function startRace() {
 // changeRaceMode attempts to change the race mode and returns a boolean indicating if the change was successful.
 // On successful race mode change, emits 'changeRaceMode' event to relevant namespaces.
 function changeRaceMode(newMode) {
-    if (getRaceControlView() === RaceMode.running && getRaceMode() === RaceMode.finish) {
+    if (isRaceRunning() && getRaceMode() === RaceMode.finish) {
         console.log('error: cannot change race mode of running race when race mode is finish');
         return false;
     }
