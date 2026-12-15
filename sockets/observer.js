@@ -22,6 +22,7 @@ function updateFastestTime(carId, now) {
     const driver = getCurrentSession()?.drivers.find((driver) => driver.carId === carId);
     if (!driver) {
         console.log(`Error: Unable to update time. No driver with carId=${carId}`);
+        return;
     }
 
     driver.currentLap++;
