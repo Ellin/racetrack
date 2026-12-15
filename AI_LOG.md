@@ -10,16 +10,16 @@
 - **Changed or rejected:** what you changed or threw away, and why.
 ```
 ------------------------------------------------------------------------
-## 12. Race history and podium displays
+## 13. Persist race state to a JSON file
+- **Asked:** Implement JSON persistence for the racetrack MVP using immediate writes, so state survives a server restart. After the podium/history feature was merged, also persist its completed-race results and resolve the merge conflicts.
+- **Kept:** A `persistence.js` module that reads `data.json` on startup and writes it via a temp file plus rename; load/save calls in `state.js` and the receptionist, safety and observer socket handlers; rehydration of saved driver objects into `Driver` instances; recreation of the race timer from the saved end time; restoration and saving of `raceHistory` so the podium and history displays survive restarts.
+- **Changed or rejected:** AI suggested using asynchronous writes with a debounce. I rejected that in favour of synchronous immediate writes: lap events are infrequent with eight cars, and synchronous writes avoid out-of-order writes and the risk of losing the last event. I also changed the earlier decision to keep history in memory only, because otherwise the new displays would be empty after a restart while the rest of the state was restored.
 
+## 12. Race history and podium displays
 - **Asked:** Add a race history and podium feature without breaking what already worked.
 - **Kept:** In-memory results recorded once per finished race, new public `/podium` and `/race-history` pages fed by their own Socket.IO namespaces, DOM-based rendering with `textContent`, and the unchanged race-control flow.
 - **Changed or rejected:** Rejected changing the existing leaderboard/timer code. Results were originally scoped to the running server, and both the checkered-flag and timer finish paths use one deduplicated recording helper.
 
-## 13. Persist race state to a JSON file
-- **Asked:** Implement JSON persistence for the racetrack MVP using immediate writes, so state survives a server restart. After the podium/history feature was merged, also persist its completed-race results and resolve the merge conflicts.
-- **Kept:** A `persistence.js` module that reads `data.json` on startup and writes it via a temp file plus rename; load/save calls in `state.js` and the receptionist, safety and observer socket handlers; rehydration of saved driver objects into `Driver` instances; recreation of the race timer from the saved end time; restoration and saving of `raceHistory` so the podium and history displays survive restarts.
-- **Changed or rejected:** AI suggested using asynchronous writes with a debounce. I rejected that in favour of synchronous immediate writes: lap events are infrequent with eight cars, and synchronous writes avoid out-of-order writes and the risk of losing the last event. I also changed the earlier decision to keep history in memory only, because otherwise the new displays would be empty after a restart while the rest of the state was restored. Renumbered this entry after the podium entry, which was merged first.
 
 ## 11. Create helper for inserting table cells
 - **Asked:** Rewrite the leaderboard table creation to avoid using innerHTML (security risk).
