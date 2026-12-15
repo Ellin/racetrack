@@ -4,7 +4,6 @@ import { Driver } from "../driver.js";
 
 let raceId = 1
 const maxDriversPerSession = 8
-
 export function registerReceptionistHandlers() {
     receptionistNamespace.on("connection", (receptionistSocket) => {
         receptionistSocket.emit("updateSessions", sessions)
@@ -20,7 +19,9 @@ export function registerReceptionistHandlers() {
             if (index === -1) return
 
             sessions.splice(index, 1)
-            emitSessionsHandler(receptionistSocket)
+            receptionistSocket.emit("updateSessions", sessions)
+            safetyNamespace.emit("updateSessions", getNextSession())
+            nextRaceNamespace.emit("nextRaceDisplay", sessions)
         })
         receptionistSocket.on("addDriver", ({ raceId, name }) => {
             const race = sessions.find((session) => session.id === raceId)
@@ -39,7 +40,9 @@ export function registerReceptionistHandlers() {
                 receptionistSocket.emit("frontDeskError", ("All cars already assigned"))
                 return
             }
-            emitSessionsHandler(receptionistSocket)
+            receptionistSocket.emit("updateSessions", sessions)
+            safetyNamespace.emit("updateSessions", getNextSession())
+            nextRaceNamespace.emit("nextRaceDisplay", sessions)
         })
         receptionistSocket.on("deleteDriver", ({ raceId, name }) => {
             const race = sessions.find((session) => session.id === raceId)
@@ -50,7 +53,9 @@ export function registerReceptionistHandlers() {
             const index = race.drivers.findIndex((driver) => driver.name === name)
             if (index === -1 || race.drivers[index].name === "") return
             race.drivers[index].deleteDriver()
-            emitSessionsHandler(receptionistSocket)
+            receptionistSocket.emit("updateSessions", sessions)
+            safetyNamespace.emit("updateSessions", getNextSession())
+            nextRaceNamespace.emit("nextRaceDisplay", sessions)
         })
 
 
@@ -75,15 +80,11 @@ export function registerReceptionistHandlers() {
                 drivers[index].add(edited.name)
             })
             race.drivers = drivers
-            emitSessionsHandler(receptionistSocket)
+            receptionistSocket.emit("updateSessions", sessions)
+            safetyNamespace.emit("updateSessions", getNextSession())
+            nextRaceNamespace.emit("nextRaceDisplay", sessions)
         })
     })
-}
-
-function emitSessionsHandler(receptionistSocket) {
-    receptionistSocket.emit("updateSessions", sessions)
-    safetyNamespace.emit("updateSessions", getNextSession())
-    nextRaceNamespace.emit("nextRaceDisplay", sessions)
 }
 
 function createEmptyDrivers() {

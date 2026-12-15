@@ -30,6 +30,7 @@ function setSocketListeners(socket) {
 
 const driverName = document.querySelector("#driver-name")
 const saveDriver = document.querySelector("#save-driver")
+const driverList = document.querySelector("#driver-list")
 
 const createSessionButton = document.querySelector("#create-race")
 const raceList = document.querySelector("#race-list")
