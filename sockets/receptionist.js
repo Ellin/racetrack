@@ -1,17 +1,16 @@
 import { receptionistNamespace, safetyNamespace, nextRaceNamespace } from "./io.js"
-import { sessions, getNextSession } from "../state.js";
+import { sessions, getNextSession, nextRaceId, persist } from "../state.js";
 import { Driver } from "../driver.js";
 
-let raceId = 1
 const maxDriversPerSession = 8
 export function registerReceptionistHandlers() {
     receptionistNamespace.on("connection", (receptionistSocket) => {
         receptionistSocket.emit("updateSessions", sessions)
         receptionistSocket.on("sessionCreate", () => {
             const drivers = createEmptyDrivers()
-            const newRace = { id: raceId, drivers: drivers }
+            const newRace = { id: nextRaceId(), drivers: drivers }
             sessions.push(newRace)
-            raceId++
+            persist()
             receptionistNamespace.emit("updateSessions", sessions)
         })
         receptionistSocket.on("deleteSession", (raceId) => {
@@ -79,6 +78,7 @@ export function registerReceptionistHandlers() {
     })
 }
 function emitSessionsHandler(receptionistSocket) {
+    persist()
     receptionistSocket.emit("updateSessions", sessions)
     safetyNamespace.emit("updateSessions", getNextSession())
     nextRaceNamespace.emit("nextRaceDisplay", sessions)

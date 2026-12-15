@@ -10,6 +10,11 @@
 - **Changed or rejected:** what you changed or threw away, and why.
 ```
 ------------------------------------------------------------------------
+## 12. Persist race state to a JSON file
+- **Asked:** Implement JSON persistence for the racetrack MVP using immediate writes, so state survives a server restart.
+- **Kept:** A `persistence.js` module that reads `data.json` on startup and writes it via a temp file plus rename; load/save calls in `state.js` and the receptionist, safety and observer socket handlers; rehydration of saved driver objects into `Driver` instances; recreation of the race timer from the saved end time.
+- **Changed or rejected:** AI suggested using asynchronous writes with a debounce. I rejected that in favour of synchronous immediate writes: lap events are infrequent with eight cars, and synchronous writes avoid out-of-order writes and the risk of losing the last event.
+
 ## 11. Create helper for inserting table cells
 - **Asked:** Rewrite the leaderboard table creation to avoid using innerHTML (security risk).
 - **Kept:** A helper for inserting table cells for the leaderboard without using innerHTML.
