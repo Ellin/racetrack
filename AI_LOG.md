@@ -10,6 +10,11 @@
 - **Changed or rejected:** what you changed or threw away, and why.
 ```
 ------------------------------------------------------------------------
+## 11. Create helper for inserting table cells
+- **Asked:** Rewrite the leaderboard table creation to avoid using innerHTML (security risk).
+- **Kept:** A helper for inserting table cells for the leaderboard without using innerHTML.
+- **Changed or rejected:** I defined the helper function outside of the for loop (instead of inside), passing in the row as an extra argument. This was cleaner and avoid redefining the function each loop.
+
 ## 10. Write ngrok docs
 - **Asked:** Write documentation for setting up ngrok.
 - **Kept:** Most of the structure and text.

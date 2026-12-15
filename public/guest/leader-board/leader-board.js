@@ -63,15 +63,21 @@ function updateLeaderboard(drivers) {
         return a.fastestTime - b.fastestTime
     }).forEach((driver, i) => {
         const row = document.createElement('tr');
-        row.innerHTML = `
-            <td class="rank">${i+1}</td>
-            <td class="car">${driver.carId}</td>
-            <td class="driver">${driver.name}</td>
-            <td class="lap">${driver.currentLap}</td>
-            <td class="fastest-time">${formatTime(driver.fastestTime)}</td>
-        `;
+        addCell(row, 'rank', i + 1);
+        addCell(row, 'car', driver.carId);
+        addCell(row, 'driver', driver.name);
+        addCell(row, 'lap', driver.currentLap);
+        addCell(row, 'fastest-time', formatTime(driver.fastestTime));
         leaderboard.appendChild(row);
     })
+}
+
+// addCell is a helper for adding data cells to the leaderboard table
+function addCell(row, className, text) {
+    const td = document.createElement('td');
+    td.className = className;
+    td.textContent = text;
+    row.appendChild(td);
 }
 
 function updateFlagDisplay(raceMode) {
