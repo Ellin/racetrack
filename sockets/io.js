@@ -14,6 +14,8 @@ export const flagNamespace = io.of("/race-flag");
 export const countdownNamespace = io.of("/race-countdown");
 export const nextRaceNamespace = io.of("/next-race");
 export const leaderboardNamespace = io.of("/leader-board");
+export const podiumNamespace = io.of("/podium");
+export const raceHistoryNamespace = io.of("/race-history");
 
 
 // Use authentication middleware

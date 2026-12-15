@@ -11,6 +11,10 @@ let endTime = null;
 let timeoutId = null;
 
 
+// Completed races, oldest first. Results live for as long as the server runs.
+let raceHistory = [];
+
+
 // Views
 let raceControlView = RaceControlView.waiting;
 
@@ -82,5 +86,61 @@ export function isRaceRunning() {
         return false;
     }
     return true;
+}
+
+
+// getRaceHistory returns every completed race, oldest first.
+export function getRaceHistory() {
+    return raceHistory;
+}
+
+// getLatestRaceResult returns the most recently completed race, or null.
+export function getLatestRaceResult() {
+    return raceHistory.at(-1) ?? null;
+}
+
+// recordRaceResult saves the final standings of a finished race.
+// It returns null when there is no session, or when this race was already recorded,
+// so calling it from more than one finish path cannot create duplicate entries.
+export function recordRaceResult(session) {
+    if (!session) {
+        return null;
+    }
+
+    if (raceHistory.some((result) => result.id === session.id)) {
+        return null;
+    }
+
+    const results = (session.drivers ?? [])
+        .filter((driver) => !!driver.name)
+        .map((driver) => ({
+            carId: driver.carId,
+            name: driver.name,
+            currentLap: driver.currentLap,
+            fastestTime: driver.fastestTime,
+        }))
+        .sort(compareResults)
+        .map((driver, index) => ({ ...driver, rank: index + 1 }));
+
+    const result = {
+        id: session.id,
+        finishedAt: Date.now(),
+        podium: results.slice(0, 3),
+        results,
+    };
+
+    raceHistory.push(result);
+    return result;
+}
+
+// compareResults orders drivers by fastest lap, with unranked drivers last.
+// Car number breaks ties so the order stays stable between displays.
+function compareResults(a, b) {
+    if (a.fastestTime === null && b.fastestTime !== null) return 1;
+    if (a.fastestTime !== null && b.fastestTime === null) return -1;
+    if (a.fastestTime !== null && b.fastestTime !== null && a.fastestTime !== b.fastestTime) {
+        return a.fastestTime - b.fastestTime;
+    }
+    return a.carId - b.carId;
 }
 

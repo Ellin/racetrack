@@ -9,6 +9,7 @@ import { registerCountdownHandlers } from './sockets/countdown.js';
 import { registerObserverHandlers } from './sockets/observer.js';
 import { registerLeaderboardHandlers } from './sockets/leaderboard.js';
 import { registerNextRaceHandlers } from './sockets/nextRace.js';
+import { registerHistoryHandlers } from './sockets/history.js';
 
 const app = express();
 const server = createServer(app); // Create a Node.js HTTP server that uses the Express app to handle HTTP
@@ -22,6 +23,7 @@ registerFlagHandlers();
 registerCountdownHandlers();
 registerLeaderboardHandlers();
 registerNextRaceHandlers();
+registerHistoryHandlers();
 
 
 // Serve static files from these folders:

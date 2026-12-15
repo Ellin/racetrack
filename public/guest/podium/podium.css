@@ -1,0 +1,116 @@
+body {
+  background-color: var(--dark-bg-color);
+  display: flex;
+  justify-content: center;
+  padding: clamp(10px, 2vw, 40px);
+}
+
+.podium-display {
+  width: 100%;
+  max-width: 1600px;
+  min-height: 100vh;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(20px, 4vh, 60px);
+}
+
+.podium-header {
+  text-align: center;
+}
+
+h1 {
+  font-size: clamp(3rem, 6vw, 8rem);
+  border-bottom: 1px solid white;
+  width: fit-content;
+  margin: 0 auto;
+}
+
+.podium-race-label {
+  margin-top: clamp(10px, 2vh, 25px);
+  font-size: clamp(1.2rem, 2vw, 2.5rem);
+  color: rgb(197, 210, 121);
+}
+
+.podium-empty {
+  font-size: clamp(1.5rem, 3vw, 3rem);
+  color: rgb(185, 231, 225);
+  text-align: center;
+}
+
+.podium {
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: clamp(10px, 2vw, 40px);
+}
+
+.podium-place {
+  width: clamp(170px, 24vw, 380px);
+  padding: clamp(15px, 2vw, 35px) clamp(8px, 1vw, 20px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  text-align: center;
+  border: 3px solid currentColor;
+  border-bottom: none;
+  background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.12));
+}
+
+.place-1 {
+  min-height: clamp(320px, 50vh, 580px);
+  color: #ffd700;
+}
+
+.place-2 {
+  min-height: clamp(260px, 40vh, 480px);
+  color: #d8d8d8;
+}
+
+.place-3 {
+  min-height: clamp(220px, 34vh, 420px);
+  color: #cd7f32;
+}
+
+.medal {
+  font-size: clamp(3rem, 6vw, 7rem);
+  line-height: 1.2;
+}
+
+.place-label {
+  font-size: clamp(1.4rem, 2.5vw, 3rem);
+  font-weight: bold;
+}
+
+.driver-name {
+  margin: clamp(10px, 2vh, 25px) 0;
+  font-size: clamp(1.4rem, 2.6vw, 3.2rem);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  color: white;
+}
+
+.detail {
+  font-size: clamp(0.9rem, 1.3vw, 1.8rem);
+  color: rgb(185, 231, 225);
+}
+
+.podium-place.empty .driver-name,
+.podium-place.empty .detail {
+  opacity: 0.5;
+}
+
+@media (max-width: 600px) {
+  .podium {
+    flex-wrap: wrap;
+  }
+
+  .podium-place {
+    width: 100%;
+    min-height: 0;
+  }
+}
