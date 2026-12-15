@@ -1,10 +1,10 @@
 export class Driver {
-  constructor(carId, name = "") {
+  constructor(carId, name = "", fastestTime = null, currentLap = 0, prevCrossingTime = null) {
     this.carId = carId
     this.name = name
-    this.fastestTime = null
-    this.currentLap = 0
-    this.prevCrossingTime  = null
+    this.fastestTime = fastestTime
+    this.currentLap = currentLap
+    this.prevCrossingTime = prevCrossingTime
   }
 
   add(name) {

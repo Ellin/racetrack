@@ -3,3 +3,7 @@ node_modules/
 
 # Environment variables
 .env
+
+# Runtime state
+data.json
+data.json.tmp

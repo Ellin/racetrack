@@ -1,5 +1,5 @@
 import { safetyNamespace, nextRaceNamespace, flagNamespace, leaderboardNamespace, countdownNamespace, observerNamespace, receptionistNamespace } from "./io.js";
-import { sessions, getNextSession, startNextSession, endSession, getTimeoutId, setTimeoutId, getRaceMode, setRaceMode, getRaceControlView, setRaceControlView, setEndTime, getRemainingTime, isRaceRunning, getCurrentSession, getCurrentDrivers, recordRaceResult } from "../state.js";
+import { sessions, getNextSession, startNextSession, endSession, getTimeoutId, setTimeoutId, getRaceMode, setRaceMode, getRaceControlView, setRaceControlView, setEndTime, getEndTime, getRemainingTime, isRaceRunning, getCurrentSession, getCurrentDrivers, persist, recordRaceResult } from "../state.js";
 import { RaceMode, RaceControlView } from "../shared/constants.js";
 import { RACE_DURATION_MS } from "../config.js";
 import { emitRaceHistoryUpdate } from "./history.js";
@@ -32,9 +32,28 @@ export function registerSafetyHandlers() {
             safetyNamespace.emit('sessionEnded', getNextSession());
 
             setEndTime(null);
+            persist();
             emitUpdateCountdown();
         })
     })
+
+    resumeRaceTimer();
+}
+
+// A running race may have been in progress when the server stopped. Recreate
+// its timer from the saved end time instead of losing the remaining time.
+function resumeRaceTimer() {
+    if (getRaceControlView() !== RaceControlView.running || getEndTime() === null) {
+        return;
+    }
+
+    const remainingTime = getRemainingTime();
+    if (remainingTime === 0) {
+        endRace();
+    } else {
+        setTimeoutId(setTimeout(endRace, remainingTime));
+    }
+    emitUpdateCountdown();
 }
 
 function startRace() {
@@ -48,6 +67,7 @@ function startRace() {
     leaderboardNamespace.emit('startRace', getCurrentDrivers());
     nextRaceNamespace.emit("nextRaceDisplay", sessions)
     startCountdown();
+    persist();
 }
 
 // changeRaceMode attempts to change the race mode and returns a boolean indicating if the change was successful.
@@ -59,6 +79,7 @@ function changeRaceMode(newMode) {
     }
 
     setRaceMode(newMode);
+    persist();
 
     safetyNamespace.emit('changeRaceMode', getRaceMode());
     flagNamespace.emit('changeRaceMode', getRaceMode());
@@ -79,7 +100,8 @@ function finishRace() {
     safetyNamespace.emit('raceFinished', getRaceMode());
     setEndTime(0);
     clearTimeout(getTimeoutId());
-    emitUpdateCountdown();   
+    persist();
+    emitUpdateCountdown();
 }
 
 function emitUpdateCountdown() {
@@ -91,6 +113,7 @@ function endRace() {
     setRaceControlView(RaceControlView.finished);
     changeRaceMode(RaceMode.finish);
     recordFinishedRace();
+    persist();
 
     safetyNamespace.emit('raceFinished', getRaceMode());
 }
