@@ -7,6 +7,10 @@ export function registerSafetyHandlers() {
     safetyNamespace.on('connection', (socket) => {
         socket.emit('initialData', getRaceControlView(), getNextSession(), getRaceMode());
         socket.on('startRace', () => {
+            if (getRaceControlView() !== RaceControlView.waiting) {
+                console.log("error: race cannot be started when race is in progress");
+                return;
+            }
             startRace();
         });
         socket.on('changeRaceMode', (newMode) => {
