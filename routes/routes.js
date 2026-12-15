@@ -40,4 +40,14 @@ router.get('/next-race', (req, res) => {
     res.sendFile(path.join(publicDir, 'guest/next-race/next-race.html'));
 })
 
+// Podium
+router.get('/podium', (req, res) => {
+    res.sendFile(path.join(publicDir, 'guest/podium/podium.html'));
+})
+
+// Race history
+router.get('/race-history', (req, res) => {
+    res.sendFile(path.join(publicDir, 'guest/race-history/race-history.html'));
+})
+
 export default router;

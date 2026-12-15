@@ -14,6 +14,10 @@ export let sessions = restoreSessions(savedState?.sessions);
 // The race currently running or awaiting the Safety Official's "end session".
 let currentSession = restoreSession(savedState?.currentSession);
 
+// Completed races, oldest first. Restored alongside the live race so the
+// podium and race-history displays still show past results after a restart.
+let raceHistory = restoreRaceHistory(savedState?.raceHistory);
+
 // Mode/control view are validated against the known values: a bad value in
 // the file must not put the UI into a state no handler knows how to handle.
 let raceMode = isValidValue(RaceMode, savedState?.raceMode) ? savedState.raceMode : RaceMode.danger;
@@ -68,6 +72,18 @@ function restoreSessions(savedSessions) {
         .filter((session) => session !== null);
 }
 
+// History entries are plain data, but malformed ones would break the public
+// displays. Ignore them and normalise the arrays the renderers expect.
+function restoreRaceHistory(savedHistory) {
+    return (Array.isArray(savedHistory) ? savedHistory : [])
+        .filter((result) => result && Number.isInteger(result.id))
+        .map((result) => ({
+            ...result,
+            podium: Array.isArray(result.podium) ? result.podium : [],
+            results: Array.isArray(result.results) ? result.results : [],
+        }));
+}
+
 function getInitialRaceId(state) {
     if (Number.isInteger(state?.raceId)) {
         return state.raceId;
@@ -75,7 +91,6 @@ function getInitialRaceId(state) {
 
     // Defensive fallback for a saved file without a counter: continue after
     // the highest id still present rather than starting at 1 again.
-    // Collect IDs from all sessions and the current session, keeping only valid integer IDs.
     const ids = [...(state?.sessions ?? []), state?.currentSession]
         .filter(Boolean)
         .map((session) => session.id)
@@ -85,13 +100,16 @@ function getInitialRaceId(state) {
 }
 
 // persist takes a snapshot of the current state and writes it synchronously.
-// Every handler that changes state calls this immediately afterwards. timeoutId is deliberately excluded.
+// Every handler that changes state calls this immediately afterwards.
+// timeoutId is deliberately excluded; raceHistory is included so the podium
+// and race-history displays survive a restart too.
 export function persist() {
-    saveState({ raceId, sessions, currentSession, raceMode, raceControlView, endTime });
+    saveState({ raceId, sessions, currentSession, raceMode, raceControlView, endTime, raceHistory });
 }
 
 // nextRaceId allocates an id for a new session. It returns the current value
-// and advances the counter.
+// and advances the counter; the receptionist persists the state once the new
+// session has been pushed, saving both changes together.
 export function nextRaceId() {
     return raceId++;
 }
@@ -164,4 +182,60 @@ export function isRaceRunning() {
         return false;
     }
     return true;
+}
+
+
+// getRaceHistory returns every completed race, oldest first.
+export function getRaceHistory() {
+    return raceHistory;
+}
+
+// getLatestRaceResult returns the most recently completed race, or null.
+export function getLatestRaceResult() {
+    return raceHistory.at(-1) ?? null;
+}
+
+// recordRaceResult saves the final standings of a finished race.
+// It returns null when there is no session, or when this race was already recorded,
+// so calling it from more than one finish path cannot create duplicate entries.
+export function recordRaceResult(session) {
+    if (!session) {
+        return null;
+    }
+
+    if (raceHistory.some((result) => result.id === session.id)) {
+        return null;
+    }
+
+    const results = (session.drivers ?? [])
+        .filter((driver) => !!driver.name)
+        .map((driver) => ({
+            carId: driver.carId,
+            name: driver.name,
+            currentLap: driver.currentLap,
+            fastestTime: driver.fastestTime,
+        }))
+        .sort(compareResults)
+        .map((driver, index) => ({ ...driver, rank: index + 1 }));
+
+    const result = {
+        id: session.id,
+        finishedAt: Date.now(),
+        podium: results.slice(0, 3),
+        results,
+    };
+
+    raceHistory.push(result);
+    return result;
+}
+
+// compareResults orders drivers by fastest lap, with unranked drivers last.
+// Car number breaks ties so the order stays stable between displays.
+function compareResults(a, b) {
+    if (a.fastestTime === null && b.fastestTime !== null) return 1;
+    if (a.fastestTime !== null && b.fastestTime === null) return -1;
+    if (a.fastestTime !== null && b.fastestTime !== null && a.fastestTime !== b.fastestTime) {
+        return a.fastestTime - b.fastestTime;
+    }
+    return a.carId - b.carId;
 }

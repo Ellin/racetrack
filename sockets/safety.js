@@ -1,7 +1,8 @@
 import { safetyNamespace, nextRaceNamespace, flagNamespace, leaderboardNamespace, countdownNamespace, observerNamespace, receptionistNamespace } from "./io.js";
-import { sessions, getNextSession, startNextSession, endSession, getTimeoutId, setTimeoutId, getRaceMode, setRaceMode, getRaceControlView, setRaceControlView, setEndTime, getEndTime, getRemainingTime, isRaceRunning, getCurrentSession, getCurrentDrivers, persist } from "../state.js";
+import { sessions, getNextSession, startNextSession, endSession, getTimeoutId, setTimeoutId, getRaceMode, setRaceMode, getRaceControlView, setRaceControlView, setEndTime, getEndTime, getRemainingTime, isRaceRunning, getCurrentSession, getCurrentDrivers, persist, recordRaceResult } from "../state.js";
 import { RaceMode, RaceControlView } from "../shared/constants.js";
 import { RACE_DURATION_MS } from "../config.js";
+import { emitRaceHistoryUpdate } from "./history.js";
 
 export function registerSafetyHandlers() {
     safetyNamespace.on('connection', (socket) => {
@@ -95,6 +96,7 @@ function startCountdown() {
 
 function finishRace() {
     setRaceControlView(RaceControlView.finished);
+    recordFinishedRace();
     safetyNamespace.emit('raceFinished', getRaceMode());
     setEndTime(0);
     clearTimeout(getTimeoutId());
@@ -110,7 +112,16 @@ function emitUpdateCountdown() {
 function endRace() {
     setRaceControlView(RaceControlView.finished);
     changeRaceMode(RaceMode.finish);
+    recordFinishedRace();
     persist();
 
     safetyNamespace.emit('raceFinished', getRaceMode());
+}
+
+// recordFinishedRace adds the current race to the history once, then publishes it.
+function recordFinishedRace() {
+    const result = recordRaceResult(getCurrentSession());
+    if (result) {
+        emitRaceHistoryUpdate();
+    }
 }
