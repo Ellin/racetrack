@@ -1,43 +1,46 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="/shared/styles.css">
-    <link rel="stylesheet" href="/employee/race-control/race-control.css">
-    <link rel="stylesheet" href="/shared/key-form.css">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/shared/styles.css" />
+    <link rel="stylesheet" href="/employee/race-control/race-control.css" />
+    <link rel="stylesheet" href="/shared/key-form.css" />
 
     <script src="/socket.io/socket.io.js" defer></script>
     <script src="/shared/key-form.js" defer></script>
-    <script type="module" src="/employee/race-control/race-control.js" defer></script>
+    <script
+      type="module"
+      src="/employee/race-control/race-control.js"
+      defer
+    ></script>
     <title>Start Race</title>
-</head>
+  </head>
 
-<body>
+  <body>
     <div class="start-race-view hidden">
-        <button id="start-race">START RACE</button>
+      <button id="start-race">START RACE</button>
     </div>
 
     <div class="race-mode-view hidden">
-        <h1>Control race modes</h1>
-        <div class="race-control-modes">
-            <button id="safe">Safe</button>
-            <button id="hazard">Hazard</button>
-            <button id="danger">Danger</button>
-            <button id="finish">Finish</button>
-        </div>
+      <h1>Control race modes</h1>
+      <div class="race-control-modes">
+        <button id="safe">Safe</button>
+        <button id="hazard">Hazard</button>
+        <button id="danger">Danger</button>
+        <button id="finish">Finish</button>
+      </div>
     </div>
     <div class="race-flags"></div>
 
     <div class="end-session-view hidden">
-        <h1>End race session</h1>
-        <p>End the race session only once all race cars have returned to the pit lane.</p>
-        <button id="end-session">End race</button>
+      <h1>End race session</h1>
+      <p>
+        End the race session only once all race cars have returned to the pit
+        lane.
+      </p>
+      <button id="end-session">End race</button>
     </div>
-    <div id="selected-race-mode">
-
-    </div>
-</body>
-
+    <div id="selected-race-mode"></div>
+  </body>
 </html>

@@ -1,108 +1,108 @@
 html {
-    font-size: 16px;
+  font-size: 16px;
 }
 
 body {
-    background-color: var(--dark-bg-color);
-    display: flex;
-    justify-content: center;
+  background-color: var(--dark-bg-color);
+  display: flex;
+  justify-content: center;
 }
 
 .main {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    width: 95%;
-    height: 100vh;
-    padding: 2% 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 95%;
+  height: 100vh;
+  padding: 2% 0;
 }
 
 /* HEADER AREA STYLING */
 .header-wrapper {
-    display: flex;
-    width: 100%;
-    color: white;
-    justify-content: space-between;
-    align-items: center;
+  display: flex;
+  width: 100%;
+  color: white;
+  justify-content: space-between;
+  align-items: center;
 }
 
 h1,
 h2 {
-    font-size: clamp(3rem, 2.5vw, 6rem);
+  font-size: clamp(3rem, 2.5vw, 6rem);
 }
 
 .flag-mode-wrapper {
-    display: flex;
-    gap: 10px;
+  display: flex;
+  gap: 10px;
 }
 
 .flag-block {
-    display: inline-block;
-    width: 150px;
+  display: inline-block;
+  width: 150px;
 }
 
 .header-wrapper .timer {
-    color: red;
-    font-weight: bold;
-    font-size: clamp(4rem, 3vw, 7rem);
+  color: red;
+  font-weight: bold;
+  font-size: clamp(4rem, 3vw, 7rem);
 }
 
 /* LEADERBOARD TABLE STYLING */
 table {
-    margin-top: 25px;
-    width: 100%;
-    background-color: rgb(153, 141, 206);
+  margin-top: 25px;
+  width: 100%;
+  background-color: rgb(153, 141, 206);
 }
 
 thead {
-    font-size: clamp(2rem, 2vw, 5rem);
+  font-size: clamp(2rem, 2vw, 5rem);
 }
 
 thead,
 tbody {
-    background-color: white;
+  background-color: white;
 }
 
 th,
 td {
-    padding: clamp(1rem, 1vw, 3rem);
+  padding: clamp(1rem, 1vw, 3rem);
 }
 
 tbody {
-    font-size: clamp(1rem, 1.5vw, 3rem);
-    font-weight: bold;
+  font-size: clamp(1rem, 1.5vw, 3rem);
+  font-weight: bold;
 }
 
 .rank,
 .car {
-    width: clamp(100px, 10vw, 300px);
+  width: clamp(100px, 10vw, 300px);
 }
 
 .lap,
 .fastest-time {
-    width: clamp(200px, 20vw, 500px);
+  width: clamp(200px, 20vw, 500px);
 }
 
 .rank,
 .car,
 .lap,
 .fastest-time {
-    text-align: center;
+  text-align: center;
 }
 
 .rank {
-    background-color: yellow;
+  background-color: yellow;
 }
 
 .car,
 .fastest-time {
-    background-color: var(--safe-mode-color);
+  background-color: var(--safe-mode-color);
 }
 
 .driver {
-    text-align: left;
+  text-align: left;
 }
 
 .flag-block[data-race-mode="finish"] {
-    background: var(--finish-flag);
+  background: var(--finish-flag);
 }

@@ -2,22 +2,22 @@ import { addFullscreenBtn } from "/shared/shared.js";
 
 const nextRaceSocket = io("/next-race");
 
-setSocketListeners(nextRaceSocket)
+setSocketListeners(nextRaceSocket);
 addFullscreenBtn();
 
 function setSocketListeners(socket) {
   socket.on("connect", () => {
-    alert("connected")
-  })
+    alert("connected");
+  });
   socket.on("nextRaceDisplay", (sessions) => {
-    displayNextRaceData(sessions)
-  })
+    displayNextRaceData(sessions);
+  });
 }
 
-const nextRace = document.querySelector('.next-race')
+const nextRace = document.querySelector(".next-race");
 
 function displayNextRaceData(sessions) {
-  nextRace.replaceChildren()
+  nextRace.replaceChildren();
   if (sessions.length === 0) {
     nextRace.innerHTML = `<p>No upcoming sessions.</p>`;
     return;
@@ -25,7 +25,7 @@ function displayNextRaceData(sessions) {
 
   const session = sessions[0];
   const raceId = session.id;
-  const drivers = session.drivers.filter((driver) => driver.name !== "")
+  const drivers = session.drivers.filter((driver) => driver.name !== "");
 
   console.log(raceId, drivers);
 
@@ -36,23 +36,23 @@ function displayNextRaceData(sessions) {
   const sessionTable = document.createElement("table");
   nextRace.appendChild(sessionTable);
 
-  const tableHeader = document.createElement("thead")
-  const headerRow = document.createElement("tr")
-  tableHeader.appendChild(headerRow)
+  const tableHeader = document.createElement("thead");
+  const headerRow = document.createElement("tr");
+  tableHeader.appendChild(headerRow);
 
-  const driverHeader = document.createElement("th")
-  driverHeader.textContent = "Driver"
+  const driverHeader = document.createElement("th");
+  driverHeader.textContent = "Driver";
 
-  const carHeader = document.createElement("th")
-  carHeader.textContent = "Car"
-  headerRow.classList.add("next-race-table-header")
-  headerRow.append(driverHeader, carHeader)
-  sessionTable.appendChild(tableHeader)
+  const carHeader = document.createElement("th");
+  carHeader.textContent = "Car";
+  headerRow.classList.add("next-race-table-header");
+  headerRow.append(driverHeader, carHeader);
+  sessionTable.appendChild(tableHeader);
 
   // Build and display table of next race data showing the driver names and their car numbers
   drivers.forEach((driver) => {
     const row = document.createElement("tr");
-    row.classList.add("driver-detail-row")
+    row.classList.add("driver-detail-row");
     sessionTable.appendChild(row);
 
     const driverCell = document.createElement("td");
@@ -61,6 +61,6 @@ function displayNextRaceData(sessions) {
 
     const carCell = document.createElement("td");
     carCell.textContent = driver.carId;
-    row.appendChild(carCell)
+    row.appendChild(carCell);
   });
 }

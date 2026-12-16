@@ -1,13 +1,13 @@
 body {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background-color: var(--dark-bg-color);
-    height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--dark-bg-color);
+  height: 100vh;
 }
 
 .timer {
-    font-size: clamp(100px, 30vw, 1400px);
-    color: red;
-    font-weight: bold;
+  font-size: clamp(100px, 30vw, 1400px);
+  color: red;
+  font-weight: bold;
 }

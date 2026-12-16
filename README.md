@@ -39,11 +39,11 @@ npm install
 The server needs three access keys, one per employee interface.
 It will not start if any of them is missing.
 
-| Variable           | Interface          |
-|--------------------|--------------------|
-| `RECEPTIONIST_KEY` | `/front-desk`      |
-| `SAFETY_KEY`       | `/race-control`    |
-| `OBSERVER_KEY`     | `/lap-line-tracker`|
+| Variable           | Interface           |
+| ------------------ | ------------------- |
+| `RECEPTIONIST_KEY` | `/front-desk`       |
+| `SAFETY_KEY`       | `/race-control`     |
+| `OBSERVER_KEY`     | `/lap-line-tracker` |
 
 #### Option 1: `.env` file (recommended for development)
 
@@ -104,14 +104,17 @@ Keep your authtoken private and never commit it to Git.
 ### Each time you run the app
 
 1. Start the server:
+
    ```bash
    npm start
    ```
 
    Or to run dev mode:
+
    ```bash
    npm run dev
    ```
+
 2. In a second terminal, start ngrok:
    ```bash
    ngrok http 3000
@@ -127,17 +130,17 @@ Append an interface route to the forwarding address, for example `https://your-u
 
 Employee interfaces ask for an access key **before** a real-time connection is established. Enter the key for that interface; an incorrect key waits 500 ms, shows an error message and lets you try again. Public displays do not need a key. Every public display has a **Fullscreen** button.
 
-| Interface           | Persona          | Route                | Access key variable |
-|---------------------|------------------|----------------------|---------------------|
-| Front Desk          | Receptionist     | `/front-desk`        | `RECEPTIONIST_KEY`  |
-| Race Control        | Safety Official  | `/race-control`      | `SAFETY_KEY`        |
-| Lap-line Tracker    | Lap-line Observer| `/lap-line-tracker`  | `OBSERVER_KEY`      |
-| Leader Board        | Guest            | `/leader-board`      | None                |
-| Next Race           | Race Driver      | `/next-race`         | None                |
-| Race Countdown      | Race Driver      | `/race-countdown`    | None                |
-| Race Flag           | Race Driver      | `/race-flags`        | None                |
-| Podium (AI addition)| Guest            | `/podium`            | None                |
-| Race History (AI addition) | Guest      | `/race-history`      | None                |
+| Interface                  | Persona           | Route               | Access key variable |
+| -------------------------- | ----------------- | ------------------- | ------------------- |
+| Front Desk                 | Receptionist      | `/front-desk`       | `RECEPTIONIST_KEY`  |
+| Race Control               | Safety Official   | `/race-control`     | `SAFETY_KEY`        |
+| Lap-line Tracker           | Lap-line Observer | `/lap-line-tracker` | `OBSERVER_KEY`      |
+| Leader Board               | Guest             | `/leader-board`     | None                |
+| Next Race                  | Race Driver       | `/next-race`        | None                |
+| Race Countdown             | Race Driver       | `/race-countdown`   | None                |
+| Race Flag                  | Race Driver       | `/race-flags`       | None                |
+| Podium (AI addition)       | Guest             | `/podium`           | None                |
+| Race History (AI addition) | Guest             | `/race-history`     | None                |
 
 ## User guide
 

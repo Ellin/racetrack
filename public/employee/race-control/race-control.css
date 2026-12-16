@@ -1,161 +1,160 @@
 .hidden {
-    display: none;
+  display: none;
 }
 
 body {
-    background-color: var(--dark-bg-color);
-    padding: 15px;
-    display: flex;
-    align-items: center;
-    flex-direction: column;
+  background-color: var(--dark-bg-color);
+  padding: 15px;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
 }
 
 #start-race {
-    background-color: #14AE5C;
-    padding: 30px 30px;
-    font-weight: bold;
-    border-style: none;
-    cursor: pointer;
+  background-color: #14ae5c;
+  padding: 30px 30px;
+  font-weight: bold;
+  border-style: none;
+  cursor: pointer;
 }
 
 h1 {
-    text-align: center;
-    color: white;
-    padding: 20px 0 40px;
+  text-align: center;
+  color: white;
+  padding: 20px 0 40px;
 }
 
 h2 {
-    font-size: xx-large;
-    width: fit-content;
-    color: white;
-    border-bottom: 1px solid white;
+  font-size: xx-large;
+  width: fit-content;
+  color: white;
+  border-bottom: 1px solid white;
 }
 
 .race-table {
-    color: white;
+  color: white;
 }
 
 .race-table-header {
-    display: flex;
-    font-size: large;
-    gap: 30px;
-    border-bottom: 1px solid white;
+  display: flex;
+  font-size: large;
+  gap: 30px;
+  border-bottom: 1px solid white;
 }
 
 table {
-    padding: 15px 0;
+  padding: 15px 0;
 }
 
 .driver-detail-row {
-    display: flex;
-    height: 30px;
-    justify-content: space-between;
-    align-items: center;
+  display: flex;
+  height: 30px;
+  justify-content: space-between;
+  align-items: center;
 }
 
 .race-control-modes {
-    display: flex;
-    gap: 15px;
-    margin: 15px 0;
+  display: flex;
+  gap: 15px;
+  margin: 15px 0;
 }
 
 #safe,
 #hazard,
 #danger,
 #finish {
-    font-size: 1.5rem;
+  font-size: 1.5rem;
 }
 
 #safe {
-    background-color: var(--safe-mode-color);
-    padding: 40px;
-    border-style: none;
-    font-weight: bold;
+  background-color: var(--safe-mode-color);
+  padding: 40px;
+  border-style: none;
+  font-weight: bold;
 }
 
 #hazard {
-    background-color: var(--hazard-mode-color);
-    padding: 40px;
-    border-style: none;
-    font-weight: bold;
+  background-color: var(--hazard-mode-color);
+  padding: 40px;
+  border-style: none;
+  font-weight: bold;
 }
 
 #danger {
-    background-color: var(--danger-mode-color);
-    padding: 40px;
-    border-style: none;
-    font-weight: bold;
+  background-color: var(--danger-mode-color);
+  padding: 40px;
+  border-style: none;
+  font-weight: bold;
 }
 
 #finish {
-    background-color: var(--finish-mode-color);
-    padding: 40px;
-    border-style: none;
-    font-weight: bold;
+  background-color: var(--finish-mode-color);
+  padding: 40px;
+  border-style: none;
+  font-weight: bold;
 }
 
 #selected-race-mode {
-    padding: 30px 0;
-    font-size: 1.5rem;
+  padding: 30px 0;
+  font-size: 1.5rem;
 }
 
-#selected-race-mode>div {
-    width: fit-content;
-    color: white;
+#selected-race-mode > div {
+  width: fit-content;
+  color: white;
 }
-
 
 p {
-    color: white;
-    padding: 20px 20px
+  color: white;
+  padding: 20px 20px;
 }
 
 .end-session-view {
-    display: flex;
-    justify-content: center;
-    flex-direction: column;
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
 }
 
 .end-session-view.hidden {
-    display: none;
+  display: none;
 }
 
 #end-session {
-    background-color: yellow;
-    padding: 20px;
-    border-style: none;
-    font-weight: bold;
-    font-size: 1.5rem;
+  background-color: yellow;
+  padding: 20px;
+  border-style: none;
+  font-weight: bold;
+  font-size: 1.5rem;
 }
 
 .mode-underline {
-    width: 100%;
-    height: 20px;
-    background: currentColor;
+  width: 100%;
+  height: 20px;
+  background: currentColor;
 }
 
 .finish .mode-underline {
-    background: var(--finish-flag);
+  background: var(--finish-flag);
 }
 
 .safe .mode-underline {
-    background: var(--safe-mode-color);
+  background: var(--safe-mode-color);
 }
 
 .hazard .mode-underline {
-    background: var(--hazard-mode-color);
+  background: var(--hazard-mode-color);
 }
 
 .danger .mode-underline {
-    background: var(--danger-mode-color);
+  background: var(--danger-mode-color);
 }
 
 @media (max-width: 600px) {
-    .race-control-modes {
-        flex-wrap: wrap;
-    }
+  .race-control-modes {
+    flex-wrap: wrap;
+  }
 
-    .race-control-modes button {
-        width: 45%;
-    }
+  .race-control-modes button {
+    width: 45%;
+  }
 }

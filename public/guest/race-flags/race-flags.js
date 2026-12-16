@@ -6,34 +6,34 @@ setSocketListeners(flagSocket);
 addFullscreenBtn();
 
 function setSocketListeners(socket) {
-    socket.on('connect', () => {
-        console.log('connected');
-    })
+  socket.on("connect", () => {
+    console.log("connected");
+  });
 
-    socket.on('init', (raceMode) => {
-        updateFlagDisplay(raceMode);
-    })
+  socket.on("init", (raceMode) => {
+    updateFlagDisplay(raceMode);
+  });
 
-    socket.on('changeRaceMode', (raceMode) => {
-        updateFlagDisplay(raceMode);
-    })
+  socket.on("changeRaceMode", (raceMode) => {
+    updateFlagDisplay(raceMode);
+  });
 }
 
 function updateFlagDisplay(raceMode) {
-    switch (raceMode) {
-        case RaceMode.safe:
-            document.body.dataset.raceMode = 'safe';
-            break;
-        case RaceMode.hazard:
-            document.body.dataset.raceMode = 'hazard';
-            break;
-        case RaceMode.danger:
-            document.body.dataset.raceMode = 'danger';
-            break;
-        case RaceMode.finish:
-            document.body.dataset.raceMode = 'finish';
-            break;
-        default:
-            console.log('something went wrong');
-    }
+  switch (raceMode) {
+    case RaceMode.safe:
+      document.body.dataset.raceMode = "safe";
+      break;
+    case RaceMode.hazard:
+      document.body.dataset.raceMode = "hazard";
+      break;
+    case RaceMode.danger:
+      document.body.dataset.raceMode = "danger";
+      break;
+    case RaceMode.finish:
+      document.body.dataset.raceMode = "finish";
+      break;
+    default:
+      console.log("something went wrong");
+  }
 }
