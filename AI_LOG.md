@@ -10,6 +10,12 @@
 - **Changed or rejected:** what you changed or threw away, and why.
 ```
 ------------------------------------------------------------------------
+## 14. Add README.md
+- **Asked:** Create a root README covering setup, installation, usage, design decisions, extra requirements and the AI addition, and slim down CONTRIBUTING.md for contributor-only instructions.
+- **Kept:** The original environment-variable and ngrok wording moved into the README; a route/access-key table; numbered walkthroughs for each persona; sections on persistence, reset, extra requirements and the podium/history AI addition. CONTRIBUTING.md keeps the git-hook instructions and links to the README.
+- **Changed or rejected:** Rejected duplicating setup steps in both files to avoid drift. Fixed the terminal export example to use uppercase variable names because the server reads `RECEPTIONIST_KEY`, `OBSERVER_KEY` and `SAFETY_KEY`.
+
+
 ## 13. Persist race state to a JSON file
 - **Asked:** Implement JSON persistence for the racetrack MVP using immediate writes, so state survives a server restart. After the podium/history feature was merged, also persist its completed-race results and resolve the merge conflicts.
 - **Kept:** A `persistence.js` module that reads `data.json` on startup and writes it via a temp file plus rename; load/save calls in `state.js` and the receptionist, safety and observer socket handlers; rehydration of saved driver objects into `Driver` instances; recreation of the race timer from the saved end time; restoration and saving of `raceHistory` so the podium and history displays survive restarts.
