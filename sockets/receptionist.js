@@ -44,6 +44,7 @@ export function registerReceptionistHandlers() {
         receptionistSocket.emit("frontDeskError", "All cars already assigned");
         return;
       }
+
       emitSessionsHandler(receptionistSocket);
     });
     receptionistSocket.on("deleteDriver", ({ raceId, name }) => {
@@ -64,6 +65,15 @@ export function registerReceptionistHandlers() {
         receptionistSocket.emit("frontDeskError", "This race doesn't exists");
         return;
       }
+      const outOfBound = (driver) => {
+        return (!driver || !Number.isInteger(driver.carId) || driver.carId < 1 || driver.carId > maxDriversPerSession);
+      }
+      const invalidCarID = draft.some(outOfBound);
+      if (invalidCarID) {
+        receptionistSocket.emit("frontDeskError", "Car number should be between 1 and 8");
+        return;
+      }
+
       const duplicateCarId = getDuplicate(draft, "carId");
       const duplicateName = getDuplicate(draft, "name");
 
