@@ -12,6 +12,11 @@
 
 ---
 
+## 15. Home screen
+
+- **Asked:** Add a home screen with a button for each interface that opens the interface in a new tab, using shared styling and making testing easier.
+- **Kept:** A static `public/home/home.html` and `home.css` served from `/`, with Employee, Public and AI additions groups, relative links, `target="_blank"` and `rel="noopener noreferrer"`. The page uses the shared stylesheet and its colour variables. README interface table and user guide updated.
+
 ## 14. Add README.md
 
 - **Asked:** Create a root README covering setup, installation, usage, design decisions, extra requirements and the AI addition, and slim down CONTRIBUTING.md for contributor-only instructions.

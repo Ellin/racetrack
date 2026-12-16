@@ -132,6 +132,7 @@ Employee interfaces ask for an access key **before** a real-time connection is e
 
 | Interface                  | Persona           | Route               | Access key variable |
 | -------------------------- | ----------------- | ------------------- | ------------------- |
+| Home screen                | Tester            | `/`                 | None                |
 | Front Desk                 | Receptionist      | `/front-desk`       | `RECEPTIONIST_KEY`  |
 | Race Control               | Safety Official   | `/race-control`     | `SAFETY_KEY`        |
 | Lap-line Tracker           | Lap-line Observer | `/lap-line-tracker` | `OBSERVER_KEY`      |
@@ -145,6 +146,10 @@ Employee interfaces ask for an access key **before** a real-time connection is e
 ## User guide
 
 The following numbered steps describe each workflow.
+
+### Home screen
+
+Open `/` to see a button for every interface, grouped into Employee, Public and AI additions. Each button opens its interface in a new tab, so testers do not need to type the URLs manually. Employee interfaces still ask for their access key after opening.
 
 ### Receptionist: configure upcoming races
 
