@@ -1,0 +1,87 @@
+html {
+  font-size: 16px;
+}
+
+body {
+  background-color: var(--dark-bg-color);
+  color: white;
+}
+
+.home {
+  width: min(1200px, 95%);
+  margin: 0 auto;
+  padding: clamp(1rem, 3vw, 3rem) 0;
+}
+
+.home-header {
+  margin-bottom: clamp(1.5rem, 3vw, 3rem);
+}
+
+h1 {
+  font-size: clamp(2.5rem, 3vw, 5rem);
+  margin-bottom: clamp(0.5rem, 1vw, 1rem);
+}
+
+.home-header p {
+  font-size: clamp(1rem, 1.2vw, 1.75rem);
+}
+
+.interface-group {
+  margin-bottom: clamp(1.5rem, 3vw, 3rem);
+}
+
+h2 {
+  font-size: clamp(1.5rem, 2vw, 2.75rem);
+  color: var(--blue-highlight-color);
+  margin-bottom: clamp(0.75rem, 1.5vw, 1.5rem);
+}
+
+.interface-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: clamp(0.75rem, 1.5vw, 1.5rem);
+}
+
+.interface-button {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: clamp(1rem, 2vw, 2rem);
+  border: 2px solid var(--blue-highlight-color);
+  color: white;
+  text-decoration: none;
+  transition: 0.2s;
+}
+
+.interface-button:hover,
+.interface-button:focus-visible {
+  background-color: var(--blue-highlight-color);
+  color: var(--dark-bg-color);
+}
+
+.interface-button:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 3px;
+}
+
+.interface-name {
+  font-size: clamp(1.25rem, 1.5vw, 2rem);
+  font-weight: bold;
+}
+
+.interface-route {
+  font-size: clamp(0.875rem, 1vw, 1.25rem);
+  opacity: 0.8;
+}
+
+.employee-button {
+  border-left: 8px solid var(--safe-mode-color);
+}
+
+.public-button {
+  border-left: 8px solid var(--hazard-mode-color);
+}
+
+.addition-button {
+  border-left: 8px solid var(--danger-mode-color);
+}

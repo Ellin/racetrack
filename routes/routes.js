@@ -6,6 +6,11 @@ const router = express.Router();
 // Get absolute path of public directory
 const publicDir = path.resolve(import.meta.dirname, "../public");
 
+// Home
+router.get("/", (req, res) => {
+  res.sendFile(path.join(publicDir, "home/home.html"));
+});
+
 // Front-desk
 router.get("/front-desk", (req, res) => {
   res.sendFile(path.join(publicDir, "employee/front-desk/front-desk.html"));
