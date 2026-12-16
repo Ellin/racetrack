@@ -3,28 +3,28 @@ import { formatFinishedAt, formatLapTime } from "/shared/format.js";
 
 const historySocket = io("/race-history");
 
-const countEl = document.querySelector('.history-count');
-const emptyEl = document.querySelector('.history-empty');
-const listEl = document.querySelector('.history-list');
+const countEl = document.querySelector(".history-count");
+const emptyEl = document.querySelector(".history-empty");
+const listEl = document.querySelector(".history-list");
 
 addFullscreenBtn();
 setSocketListeners(historySocket);
 
 function setSocketListeners(socket) {
-  socket.on('updateRaceHistory', renderHistory);
+  socket.on("updateRaceHistory", renderHistory);
 }
 
 function renderHistory(history) {
   listEl.replaceChildren();
 
   if (!Array.isArray(history) || history.length === 0) {
-    countEl.textContent = '';
-    emptyEl.classList.remove('hidden');
+    countEl.textContent = "";
+    emptyEl.classList.remove("hidden");
     return;
   }
 
-  emptyEl.classList.add('hidden');
-  countEl.textContent = `${history.length} completed race${history.length === 1 ? '' : 's'}`;
+  emptyEl.classList.add("hidden");
+  countEl.textContent = `${history.length} completed race${history.length === 1 ? "" : "s"}`;
 
   // Newest race first.
   [...history].reverse().forEach((result) => {
@@ -33,15 +33,15 @@ function renderHistory(history) {
 }
 
 function createRaceCard(result) {
-  const card = createElement('article', 'race-card');
+  const card = createElement("article", "race-card");
 
-  const header = createElement('header', 'race-card-header');
+  const header = createElement("header", "race-card-header");
   header.append(
-    createElement('h2', 'race-card-title', `Race #${result.id}`),
-    createElement('p', 'race-card-date', formatFinishedAt(result.finishedAt)),
+    createElement("h2", "race-card-title", `Race #${result.id}`),
+    createElement("p", "race-card-date", formatFinishedAt(result.finishedAt)),
   );
 
-  const badges = createElement('div', 'podium-badges');
+  const badges = createElement("div", "podium-badges");
   [1, 2, 3].forEach((place) => {
     badges.appendChild(createBadge(result.podium?.[place - 1] ?? null, place));
   });
@@ -51,37 +51,37 @@ function createRaceCard(result) {
 }
 
 function createBadge(driver, place) {
-  const badge = createElement('div', `podium-badge place-${place}`);
+  const badge = createElement("div", `podium-badge place-${place}`);
   badge.append(
-    createElement('span', 'badge-medal', ['', '🥇', '🥈', '🥉'][place]),
-    createElement('span', 'badge-place', ['', '1st', '2nd', '3rd'][place]),
-    createElement('span', 'badge-driver', driver?.name ?? '—'),
+    createElement("span", "badge-medal", ["", "🥇", "🥈", "🥉"][place]),
+    createElement("span", "badge-place", ["", "1st", "2nd", "3rd"][place]),
+    createElement("span", "badge-driver", driver?.name ?? "—"),
   );
   return badge;
 }
 
 function createResultsTable(results) {
-  const table = document.createElement('table');
-  table.className = 'history-table';
+  const table = document.createElement("table");
+  table.className = "history-table";
 
-  const headerRow = document.createElement('tr');
-  ['Rank', 'Car', 'Driver', 'Laps', 'Fastest lap'].forEach((label) => {
-    const th = document.createElement('th');
+  const headerRow = document.createElement("tr");
+  ["Rank", "Car", "Driver", "Laps", "Fastest lap"].forEach((label) => {
+    const th = document.createElement("th");
     th.textContent = label;
     headerRow.appendChild(th);
   });
 
-  const thead = document.createElement('thead');
+  const thead = document.createElement("thead");
   thead.appendChild(headerRow);
 
-  const tbody = document.createElement('tbody');
+  const tbody = document.createElement("tbody");
   results.forEach((driver) => {
-    const row = document.createElement('tr');
-    addCell(row, 'rank', driver.rank);
-    addCell(row, 'car', driver.carId);
-    addCell(row, 'driver', driver.name);
-    addCell(row, 'laps', driver.currentLap);
-    addCell(row, 'fastest-lap', formatLapTime(driver.fastestTime));
+    const row = document.createElement("tr");
+    addCell(row, "rank", driver.rank);
+    addCell(row, "car", driver.carId);
+    addCell(row, "driver", driver.name);
+    addCell(row, "laps", driver.currentLap);
+    addCell(row, "fastest-lap", formatLapTime(driver.fastestTime));
     tbody.appendChild(row);
   });
 
@@ -90,14 +90,14 @@ function createResultsTable(results) {
 }
 
 function addCell(row, className, value) {
-  const td = document.createElement('td');
+  const td = document.createElement("td");
   td.className = className;
   td.textContent = value;
   row.appendChild(td);
 }
 
 // createElement builds display elements without using innerHTML for race data.
-function createElement(tag, className, text = '') {
+function createElement(tag, className, text = "") {
   const element = document.createElement(tag);
   element.className = className;
   element.textContent = text;

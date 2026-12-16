@@ -8,26 +8,24 @@ setSocketListeners(countdownSocket);
 addFullscreenBtn();
 
 function setSocketListeners(socket) {
-    socket.on('connect', () => {
-        console.log('connected');
-    })
-    
-    socket.on('updateCountdown', (remainingTime, running) => {
-        countdown.remainingTime = remainingTime;
-        if (!running) {
-            countdown.stop();
-            return;
-        }
-        countdown.start();
-    })
+  socket.on("connect", () => {
+    console.log("connected");
+  });
+
+  socket.on("updateCountdown", (remainingTime, running) => {
+    countdown.remainingTime = remainingTime;
+    if (!running) {
+      countdown.stop();
+      return;
+    }
+    countdown.start();
+  });
 }
 
 function render(time) {
-    const format = (timeDigits) => String(timeDigits).padStart(2, "0");
+  const format = (timeDigits) => String(timeDigits).padStart(2, "0");
 
-    document.querySelector('.timer').innerHTML = ` 
+  document.querySelector(".timer").innerHTML = ` 
         <span>${format(time.minutes)}</span>:<span>${format(time.seconds)}</span>
     `;
 }
-
-

@@ -31,30 +31,28 @@ button {
   .front-desk-view {
     padding: 0 20%;
   }
-
 }
 
 button {
-  background-color: #1B1B1B;
+  background-color: #1b1b1b;
   color: white;
   cursor: pointer;
   border: none;
 }
 
 #race-list {
-  background-color: #1B1B1B;
+  background-color: #1b1b1b;
   color: white;
 }
 
 #selected-race {
-  background-color: #1B1B1B;
+  background-color: #1b1b1b;
   color: white;
 }
 
 body {
-  background-color: #1B1B1B;
+  background-color: #1b1b1b;
 }
-
 
 #selected-race {
   color: white;
@@ -68,11 +66,11 @@ body {
 }
 
 .edit-race-button {
-  color: yellow
+  color: yellow;
 }
 
 .delete-race-button {
-  color: red
+  color: red;
 }
 
 .race-list-buttons button {
@@ -82,8 +80,8 @@ body {
 
 #create-race,
 #add-new-driver {
-  color: #00D1FF;
-  background-color: #1B1B1B;
+  color: #00d1ff;
+  background-color: #1b1b1b;
   border: none;
 }
 
@@ -102,20 +100,19 @@ body {
 }
 
 .delete-driver-button {
-  color: red
+  color: red;
 }
 
 #edit-driver-dialog,
 #edit-race-form {
   border-radius: 10px;
-  background-color: #CECECE;
+  background-color: #cecece;
 }
 
 #save-driver-edit,
 #add-to-race {
-  background-color: #A100FF;
+  background-color: #a100ff;
   border-radius: 5px;
-
 }
 
 #edit-driver-name,
@@ -125,11 +122,11 @@ body {
   border-style: none;
 }
 
-#race-drivers>div {
+#race-drivers > div {
   border-bottom: 1px solid white;
 }
 
-#race-list>div {
+#race-list > div {
   border-bottom: 1px solid white;
 }
 

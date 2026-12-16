@@ -1,44 +1,44 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Front desk</title>
+    <link rel="stylesheet" href="/employee/front-desk/front-desk.css" />
+    <link rel="stylesheet" href="/shared/key-form.css" />
+    <script src="/socket.io/socket.io.js" defer></script>
+    <script src="/shared/key-form.js" defer></script>
+    <script src="/employee/front-desk/front-desk.js" defer></script>
+  </head>
 
-<head>
-  <meta charset="UTF-8">
-  <title>Front desk</title>
-  <link rel="stylesheet" href="/employee/front-desk/front-desk.css">
-  <link rel="stylesheet" href="/shared/key-form.css">
-  <script src="/socket.io/socket.io.js" defer></script>
-  <script src="/shared/key-form.js" defer></script>
-  <script src="/employee/front-desk/front-desk.js" defer></script>
-</head>
-
-<body>
-  <div class="front-desk-view hidden">
-    <div>
-      <h1> Upcoming race sessions</h1>
-      <button id="create-race">+ Add new race</button>
-      <div id="race-list"></div>
-      <h2>Editing Race</h2>
-      <div id="selected-race">
-        <h3 id="selected-race-name">Nothing selected</h3>
-        <div id="race-drivers"></div>
-        <p class="no-drivers-msg hidden">No drivers assigned yet</p>
-        <button id="add-new-driver"> + Add new Driver</button>
-        <button id="save-race-drivers" type="button" class="hidden">Save all changes</button>
+  <body>
+    <div class="front-desk-view hidden">
+      <div>
+        <h1>Upcoming race sessions</h1>
+        <button id="create-race">+ Add new race</button>
+        <div id="race-list"></div>
+        <h2>Editing Race</h2>
+        <div id="selected-race">
+          <h3 id="selected-race-name">Nothing selected</h3>
+          <div id="race-drivers"></div>
+          <p class="no-drivers-msg hidden">No drivers assigned yet</p>
+          <button id="add-new-driver">+ Add new Driver</button>
+          <button id="save-race-drivers" type="button" class="hidden">
+            Save all changes
+          </button>
+        </div>
       </div>
     </div>
-  </div>
-  <dialog id="edit-race-form">
-    <input type="text" id="driver-name" placeholder="Enter driver name">
-    <button id="add-to-race">Add to Race</button>
-  </dialog>
-  <dialog id="edit-driver-dialog">
-    <h3 id="edit-driver-dialog-header">Editing Driver</h3>
-    <label for="edit-driver-name"> Name </label>
-    <input type="text" id="edit-driver-name">
-    <label for="edit-driver-car">Car </label>
-    <input type="text" id="edit-driver-car">
-    <button id="save-driver-edit">Save</button>
-  </dialog>
-</body>
-
+    <dialog id="edit-race-form">
+      <input type="text" id="driver-name" placeholder="Enter driver name" />
+      <button id="add-to-race">Add to Race</button>
+    </dialog>
+    <dialog id="edit-driver-dialog">
+      <h3 id="edit-driver-dialog-header">Editing Driver</h3>
+      <label for="edit-driver-name"> Name </label>
+      <input type="text" id="edit-driver-name" />
+      <label for="edit-driver-car">Car </label>
+      <input type="text" id="edit-driver-car" />
+      <button id="save-driver-edit">Save</button>
+    </dialog>
+  </body>
 </html>
