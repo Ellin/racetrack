@@ -13,5 +13,5 @@ if ! git diff --cached --name-only | grep -qx "AI_LOG.md"; then
     exit 1    # cancel the commit
   fi
 fi
-npx prettier --write .
+npx lint-staged
 exit 0        # go ahead

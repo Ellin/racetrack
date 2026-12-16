@@ -7,7 +7,11 @@
   "scripts": {
     "start": "node --env-file-if-exists=.env server.js",
     "dev": "node --env-file-if-exists=.env server.js --dev",
+    "format": "prettier --write .",
     "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "lint-staged": {
+    "*.{js,jsx,ts,tsx,json,css,md}": "prettier --write"
   },
   "repository": {
     "type": "git",
@@ -23,5 +27,9 @@
   "dependencies": {
     "express": "^5.3.0",
     "socket.io": "^4.8.4"
+  },
+  "devDependencies": {
+    "lint-staged": "^17.7.0",
+    "prettier": "^3.10.3"
   }
 }

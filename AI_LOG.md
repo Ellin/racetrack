@@ -12,6 +12,11 @@
 
 ---
 
+## 16. Formatting githook
+
+- **Asked:** How to format only changed files instead of all files in the project.
+- **Kept:** Use of `npx lint-staged` in the pre-commit hook. Only staged files are formatted.
+
 ## 15. Home screen
 
 - **Asked:** Add a home screen with a button for each interface that opens the interface in a new tab, using shared styling and making testing easier.
