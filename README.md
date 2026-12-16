@@ -1,8 +1,10 @@
-# Beachside Racetrack
+# Racetrack
 
 A real-time race control and information system for a local racetrack. Employees configure race sessions, control race safety modes and record lap times. Spectators and drivers see live lap times, countdowns, flags, the next race, and completed-race results.
 
 The system is a Node.js server using Express and Socket.IO. It is an MVP: up to eight drivers per race, ten-minute sessions, and all updates are pushed to browsers in real time without polling.
+
+![Screenshot of interfaces](./screenshots/interfaces.png)
 
 ## Contents
 
@@ -223,6 +225,11 @@ Two extra public displays were added as the AI addition:
 
 - `/podium` shows the top three finishers of the most recent race with their car numbers, fastest laps and lap counts.
 - `/race-history` lists completed races, newest first, with podium badges and a full results table.
+
+<div align="center">
+   <img src="./screenshots/podium.png" width="45%" alt="screenshot of podium interface">
+   <img src="./screenshots/race-history.png" width="45%" alt="screenshot of race history interface">
+</div>
 
 **Who it is for:** spectators and race drivers who want to compare performances after the chequered flag, rather than only watching the live leader board.
 
