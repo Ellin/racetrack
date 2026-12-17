@@ -1,3 +1,8 @@
+import {
+  addConnectErrorBanner,
+  handleDisconnection,
+  hideConnectError,
+} from "../../shared/shared.js";
 import { addFullscreenBtn } from "/shared/shared.js";
 import { formatFinishedAt, formatLapTime } from "/shared/format.js";
 
@@ -9,8 +14,18 @@ const listEl = document.querySelector(".history-list");
 
 addFullscreenBtn();
 setSocketListeners(historySocket);
+addConnectErrorBanner();
 
 function setSocketListeners(socket) {
+  socket.on("connect", () => {
+    console.log("connected");
+    hideConnectError();
+  });
+
+  socket.on("disconnect", () => {
+    handleDisconnection();
+  });
+
   socket.on("updateRaceHistory", renderHistory);
 }
 

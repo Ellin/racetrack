@@ -1,3 +1,8 @@
+import {
+  addConnectErrorBanner,
+  handleDisconnection,
+  hideConnectError,
+} from "../../shared/shared.js";
 import { addFullscreenBtn } from "/shared/shared.js";
 import { formatFinishedAt, formatLapTime } from "/shared/format.js";
 
@@ -9,8 +14,18 @@ const emptyEl = document.querySelector(".podium-empty");
 
 addFullscreenBtn();
 setSocketListeners(podiumSocket);
+addConnectErrorBanner();
 
 function setSocketListeners(socket) {
+  socket.on("connect", () => {
+    console.log("connected");
+    hideConnectError();
+  });
+
+  socket.on("disconnect", () => {
+    handleDisconnection();
+  });
+
   socket.on("updatePodium", renderPodium);
 }
 
