@@ -11,6 +11,11 @@
 ```
 
 ---
+## 17. Validate Socket.IO payloads
+
+- **Asked:** What "payload" means in a Socket.IO handler and why an event with no arguments can crash before the checks run.
+- **Kept:** Receive the event data as a "payload" parameter, check that it exists, then read and validate its fields. When the front end sends no argument, "payload" is "undefined".
+- **Changed or rejected:** Avoid destructuring the handler parameter directly, since destructuring a missing payload throws before validation. Used regular "if" checks instead of "??".
 
 ## 16. Formatting githook
 
