@@ -21,6 +21,10 @@
   margin: 0;
 }
 
+dialog {
+  margin: auto;
+}
+
 body {
   font-family: sans-serif;
 }
@@ -43,4 +47,16 @@ body {
 
 .fullscreen-btn:hover {
   background-color: var(--blue-highlight-color);
+}
+
+/* CONNECT ERROR BANNER */
+.connect-error {
+  background-color: rgb(255, 180, 180);
+  color: rgb(116, 0, 0);
+  text-align: center;
+  width: 100vw;
+  padding: 10px;
+  position: absolute;
+  top: 0;
+  left: 0;
 }

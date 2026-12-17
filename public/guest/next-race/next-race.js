@@ -1,14 +1,26 @@
+import {
+  addConnectErrorBanner,
+  handleDisconnection,
+  hideConnectError,
+} from "../../shared/shared.js";
 import { addFullscreenBtn } from "/shared/shared.js";
 
 const nextRaceSocket = io("/next-race");
 
 setSocketListeners(nextRaceSocket);
 addFullscreenBtn();
+addConnectErrorBanner();
 
 function setSocketListeners(socket) {
   socket.on("connect", () => {
-    alert("connected");
+    console.log("connected");
+    hideConnectError();
   });
+
+  socket.on("disconnect", () => {
+    handleDisconnection();
+  });
+
   socket.on("nextRaceDisplay", (sessions) => {
     displayNextRaceData(sessions);
   });

@@ -1,7 +1,15 @@
+import {
+  addConnectErrorBanner,
+  handleConnectError,
+  handleDisconnection,
+  hideConnectError,
+} from "../../shared/shared.js";
+
 // Create socket without connecting (only attempt on form submission)
 const observerSocket = io("/lap-line-tracker", { autoConnect: false });
 setSocketListeners(observerSocket);
 setupKeyForm(observerSocket);
+addConnectErrorBanner();
 
 // HTML Elements
 const contentDiv = document.body.querySelector(".content");
@@ -11,12 +19,17 @@ setEventListeners();
 
 function setSocketListeners(socket) {
   socket.on("connect", () => {
-    alert("connected");
+    console.log("connected");
+    hideConnectError();
     document.body.querySelector(".key-form").classList.add("hidden");
   });
 
   socket.on("connect_error", (err) => {
-    alert(err.message);
+    handleConnectError(err.message);
+  });
+
+  socket.on("disconnect", () => {
+    handleDisconnection();
   });
 
   socket.on("init", (drivers) => {

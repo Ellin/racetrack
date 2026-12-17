@@ -1,3 +1,8 @@
+import {
+  addConnectErrorBanner,
+  handleDisconnection,
+  hideConnectError,
+} from "../../shared/shared.js";
 import { RaceMode } from "/shared/constants.js";
 import { Countdown } from "../../shared/countdown.js";
 import { addFullscreenBtn } from "/shared/shared.js";
@@ -12,10 +17,16 @@ const flagEl = document.body.querySelector(".flag-block");
 const leaderboard = document.body.querySelector("tbody");
 
 addFullscreenBtn();
+addConnectErrorBanner();
 
 function setSocketListeners(socket) {
   socket.on("connect", () => {
     console.log("connected");
+    hideConnectError();
+  });
+
+  socket.on("disconnect", () => {
+    handleDisconnection();
   });
 
   socket.on("init", (drivers, raceMode) => {

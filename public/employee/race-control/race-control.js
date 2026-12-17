@@ -1,9 +1,16 @@
+import {
+  addConnectErrorBanner,
+  handleConnectError,
+  handleDisconnection,
+  hideConnectError,
+} from "../../shared/shared.js";
 import { RaceControlView, RaceMode } from "/shared/constants.js";
 
 // Create socket without connecting (only attempt on form submission)
 const safetySocket = io("/race-control", { autoConnect: false });
 setSocketListeners(safetySocket);
 setupKeyForm(safetySocket);
+addConnectErrorBanner();
 
 // HTML elements
 const startRaceBtn = document.querySelector("#start-race");
@@ -15,18 +22,17 @@ const selectedRaceMode = document.body.querySelector("#selected-race-mode");
 setEventListeners();
 function setSocketListeners(socket) {
   socket.on("connect", () => {
-    alert("connected");
+    console.log("connected");
+    hideConnectError();
     document.body.querySelector(".key-form").classList.add("hidden");
   });
 
   socket.on("connect_error", (err) => {
-    alert(err.message);
+    handleConnectError(err.message);
   });
 
   socket.on("disconnect", () => {
-    alert("disconnected");
-    hideControlViews();
-    selectedRaceMode.innerHTML = "";
+    handleDisconnection();
   });
 
   socket.on("updateSessions", (nextSession) => {
