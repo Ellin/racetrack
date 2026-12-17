@@ -30,6 +30,7 @@ import {
 import { RaceMode, RaceControlView } from "../shared/constants.js";
 import { RACE_DURATION_MS } from "../config.js";
 import { emitRaceHistoryUpdate } from "./history.js";
+import { get } from "node:http";
 
 export function registerSafetyHandlers() {
   safetyNamespace.on("connection", (socket) => {
@@ -41,15 +42,29 @@ export function registerSafetyHandlers() {
     );
     socket.on("startRace", () => {
       if (getRaceControlView() !== RaceControlView.waiting) {
-        console.log("error: race cannot be started when race is in progress");
+        console.warn("error: race cannot be started when race is in progress");
         return;
       }
       startRace();
     });
     socket.on("changeRaceMode", (newMode) => {
       if (!validateRaceMode(newMode)) {
-        console.warn("Invalid race mode attempt:", newMode);
+        console.warn("warn: invalid race mode attempt:", newMode);
         return;
+      }
+
+      if (getRaceControlView() === RaceControlView.waiting) {
+        console.warn(
+          "warn: attempt to change race mode when race hasn't started",
+        );
+        return;
+      }
+
+      if (getRaceMode() === RaceMode.finish) {
+        console.warn(
+          "warn: attempt to change race mode when race mode is finish",
+        );
+        return false;
       }
 
       if (!changeRaceMode(newMode)) {
@@ -61,6 +76,11 @@ export function registerSafetyHandlers() {
       }
     });
     socket.on("endSession", () => {
+      if (getRaceMode() !== RaceMode.finish) {
+        console.warn("warn: invalid attempt to end race session");
+        return;
+      }
+
       endSession();
       setRaceControlView(RaceControlView.waiting);
       changeRaceMode(RaceMode.danger);
@@ -113,13 +133,6 @@ function startRace() {
 // changeRaceMode attempts to change the race mode and returns a boolean indicating if the change was successful.
 // On successful race mode change, emits 'changeRaceMode' event to relevant namespaces.
 function changeRaceMode(newMode) {
-  if (isRaceRunning() && getRaceMode() === RaceMode.finish) {
-    console.log(
-      "error: cannot change race mode of running race when race mode is finish",
-    );
-    return false;
-  }
-
   setRaceMode(newMode);
   persist();
 
