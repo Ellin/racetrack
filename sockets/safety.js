@@ -47,6 +47,11 @@ export function registerSafetyHandlers() {
       startRace();
     });
     socket.on("changeRaceMode", (newMode) => {
+      if (!validateRaceMode(newMode)) {
+        console.warn("Invalid race mode attempt:", newMode);
+        return;
+      }
+
       if (!changeRaceMode(newMode)) {
         return;
       }
@@ -169,4 +174,8 @@ function recordFinishedRace() {
   if (result) {
     emitRaceHistoryUpdate();
   }
+}
+
+function validateRaceMode(raceMode) {
+  return Object.values(RaceMode).includes(raceMode);
 }
