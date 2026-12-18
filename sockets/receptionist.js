@@ -19,10 +19,7 @@ export function registerReceptionistHandlers() {
     });
     receptionistSocket.on("deleteSession", (raceId) => {
       if (!Number.isInteger(raceId)) {
-        receptionistSocket.emit(
-          "frontDeskError",
-          "Invalid input!",
-        );
+        receptionistSocket.emit("frontDeskError", "Invalid input!");
         return;
       }
       const index = sessions.findIndex((session) => session.id === raceId);
@@ -34,18 +31,18 @@ export function registerReceptionistHandlers() {
     receptionistSocket.on("addDriver", (payload) => {
       if (!payload) {
         receptionistSocket.emit("frontDeskError", "Invalid driver list");
-        return
+        return;
       }
-      const raceId = payload.raceId
-      const name = payload.name
+      const raceId = payload.raceId;
+      const name = payload.name;
       if (raceId === "" || name === "") {
-        receptionistSocket.emit("frontDeskError", "wrong input")
-        return
+        receptionistSocket.emit("frontDeskError", "wrong input");
+        return;
       }
 
-      if (!Number.isInteger(raceId) || typeof name !== 'string') {
-        receptionistSocket.emit("frontDeskError", "wrong input")
-        return
+      if (!Number.isInteger(raceId) || typeof name !== "string") {
+        receptionistSocket.emit("frontDeskError", "wrong input");
+        return;
       }
       const race = sessions.find((session) => session.id === raceId);
       if (!race) {
@@ -54,10 +51,7 @@ export function registerReceptionistHandlers() {
       }
       const trimmedName = name.trim();
       if (!trimmedName) {
-        receptionistSocket.emit(
-          "frontDeskError",
-          "name can't be empty",
-        );
+        receptionistSocket.emit("frontDeskError", "name can't be empty");
         return;
       }
       if (driverNameExists(race.drivers, trimmedName)) {
@@ -79,14 +73,14 @@ export function registerReceptionistHandlers() {
     receptionistSocket.on("deleteDriver", (payload) => {
       if (!payload) {
         receptionistSocket.emit("frontDeskError", "Invalid driver list");
-        return
+        return;
       }
-      const raceId = payload.raceId
-      const name = payload.name
+      const raceId = payload.raceId;
+      const name = payload.name;
 
       if (!Number.isInteger(raceId) || typeof name !== "string") {
-        receptionistSocket.emit("frontDeskError", "wrong input")
-        return
+        receptionistSocket.emit("frontDeskError", "wrong input");
+        return;
       }
       const race = sessions.find((session) => session.id === raceId);
       if (!race) {
@@ -102,13 +96,13 @@ export function registerReceptionistHandlers() {
     receptionistSocket.on("updateDrivers", (payload) => {
       if (!payload) {
         receptionistSocket.emit("frontDeskError", "Invalid driver list");
-        return
+        return;
       }
-      const raceId = payload.raceId
-      const draft = payload.draft
+      const raceId = payload.raceId;
+      const draft = payload.draft;
       if (!Number.isInteger(raceId) || !Array.isArray(draft)) {
         receptionistSocket.emit("frontDeskError", "wrong input");
-        return
+        return;
       }
       const race = sessions.find((session) => session.id === raceId);
       if (!race) {
@@ -116,15 +110,27 @@ export function registerReceptionistHandlers() {
         return;
       }
       const outOfBound = (driver) => {
-        return (!driver || !Number.isInteger(driver.carId) || driver.carId < 1 || driver.carId > maxDriversPerSession);
-      }
+        return (
+          !driver ||
+          !Number.isInteger(driver.carId) ||
+          driver.carId < 1 ||
+          driver.carId > maxDriversPerSession
+        );
+      };
       const nameCheck = (driver) => {
-        return (!driver || typeof driver.name !== "string" || driver.name.trim() === "")
-      }
+        return (
+          !driver ||
+          typeof driver.name !== "string" ||
+          driver.name.trim() === ""
+        );
+      };
       const invalidCarID = draft.some(outOfBound);
-      const invalidName = draft.some(nameCheck)
+      const invalidName = draft.some(nameCheck);
       if (invalidCarID) {
-        receptionistSocket.emit("frontDeskError", "Car number should be between 1 and 8");
+        receptionistSocket.emit(
+          "frontDeskError",
+          "Car number should be between 1 and 8",
+        );
         return;
       }
       if (invalidName) {
@@ -158,7 +164,7 @@ function emitSessionsHandler(receptionistSocket) {
   persist();
   receptionistSocket.emit("updateSessions", sessions);
   safetyNamespace.emit("updateSessions", getNextSession());
-  nextRaceNamespace.emit("nextRaceDisplay", sessions);
+  nextRaceNamespace.emit("nextRaceDisplay", getNextSession());
 }
 
 function createEmptyDrivers() {
@@ -177,7 +183,7 @@ function getDuplicate(arr, key) {
   arr.forEach((item) => {
     let keyValue = item[key];
     if (key === "name") {
-      keyValue = item[key].trim().toLowerCase()
+      keyValue = item[key].trim().toLowerCase();
     }
     if (map[keyValue]) {
       duplicates.push(item);
