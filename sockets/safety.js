@@ -125,7 +125,7 @@ function startRace() {
 
   observerNamespace.emit("raceRunning", getCurrentSession()?.drivers);
   leaderboardNamespace.emit("startRace", getCurrentDrivers());
-  nextRaceNamespace.emit("nextRaceDisplay", sessions);
+  nextRaceNamespace.emit("nextRaceDisplay", getNextSession());
   startCountdown();
   persist();
 }
