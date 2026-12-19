@@ -11,6 +11,13 @@
 ```
 
 ---
+
+## 18. Format DESIGN_DECISIONS.md
+
+- **Asked:** Create a formatted design decisions documentation file from provided bullet point notes.
+- **Kept:** Elaboration on podium and race history section, explaining where existing logic was extended. Elaboration on persistence section, adding more detail on when data.json is updated and how the state is reloaded.
+- **Changed or rejected:** Rejected suggestion to add sections explaining why we added features that were a part of core requirements (e.g. 500ms delay for incorrect keys).
+
 ## 17. Validate Socket.IO payloads
 
 - **Asked:** What "payload" means in a Socket.IO handler and why an event with no arguments can crash before the checks run.
