@@ -149,6 +149,10 @@ export function getCurrentDrivers() {
   return currentSession?.drivers.filter((driver) => !!driver.name);
 }
 
+export function getNextDrivers() {
+  return sessions[0]?.drivers.filter((driver) => !!driver.name);
+}
+
 export function getRaceMode() {
   return raceMode;
 }

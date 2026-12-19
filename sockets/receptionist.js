@@ -3,7 +3,13 @@ import {
   safetyNamespace,
   nextRaceNamespace,
 } from "./io.js";
-import { sessions, getNextSession, nextRaceId, persist } from "../state.js";
+import {
+  sessions,
+  getNextSession,
+  nextRaceId,
+  persist,
+  isRaceRunning,
+} from "../state.js";
 import { Driver } from "../driver.js";
 
 const maxDriversPerSession = 8;
@@ -164,7 +170,7 @@ function emitSessionsHandler(receptionistSocket) {
   persist();
   receptionistSocket.emit("updateSessions", sessions);
   safetyNamespace.emit("updateSessions", getNextSession());
-  nextRaceNamespace.emit("nextRaceDisplay", getNextSession());
+  nextRaceNamespace.emit("nextRaceDisplay", getNextSession(), isRaceRunning());
 }
 
 function createEmptyDrivers() {
