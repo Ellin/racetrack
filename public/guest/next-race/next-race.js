@@ -36,11 +36,15 @@ const raceIdEl = document.querySelector(".race-id");
 
 function displayNextRaceData(nextSession, isRaceRunning) {
   tableBody.replaceChildren();
-  if (!nextSession || !nextSession.drivers) {
+
+  const drivers = nextSession?.drivers.filter((driver) => driver.name !== "");
+
+  if (!nextSession || drivers.length === 0) {
     noRaceMsg.classList.remove("hidden");
     nextRace.classList.add("hidden");
     return;
   }
+
   noRaceMsg.classList.add("hidden");
   nextRace.classList.remove("hidden");
   raceIdEl.textContent = nextSession.id;
@@ -51,8 +55,6 @@ function displayNextRaceData(nextSession, isRaceRunning) {
   } else {
     paddockMsg.classList.remove("hidden");
   }
-
-  const drivers = nextSession.drivers.filter((driver) => driver.name !== "");
 
   // Build and display table of next race data showing the driver names and their car numbers
   drivers.forEach((driver) => {

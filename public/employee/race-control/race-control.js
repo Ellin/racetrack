@@ -129,15 +129,14 @@ function displayNextRaceData(nextSession) {
   startRaceView.classList.remove("hidden");
   startRaceView.innerHTML = "";
 
-  if (!nextSession) {
+  const drivers = nextSession?.drivers.filter((driver) => driver.name !== "");
+
+  if (!nextSession || drivers.length === 0) {
     startRaceView.innerHTML = `<p>No upcoming sessions.</p>`;
     return;
   }
 
   const raceId = nextSession.id;
-  const drivers = nextSession.drivers.filter((driver) => driver.name !== "");
-
-  console.log(raceId, drivers);
 
   const sessionHeader = document.createElement("h2");
   sessionHeader.textContent = `Race #${raceId}`;
