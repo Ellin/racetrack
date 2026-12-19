@@ -11,6 +11,7 @@ import {
   sessions,
   getNextSession,
   startNextSession,
+  getNextDrivers,
   endSession,
   getTimeoutId,
   setTimeoutId,
@@ -42,9 +43,14 @@ export function registerSafetyHandlers() {
     );
     socket.on("startRace", () => {
       if (getRaceControlView() !== RaceControlView.waiting) {
-        console.warn("error: race cannot be started when race is in progress");
+        console.warn("warn: race cannot be started when race is in progress");
         return;
       }
+      if (!getNextSession() || getNextDrivers().length === 0) {
+        console.warn("warn: race cannot be started without drivers");
+        return;
+      }
+
       startRace();
     });
     socket.on("changeRaceMode", (newMode) => {
