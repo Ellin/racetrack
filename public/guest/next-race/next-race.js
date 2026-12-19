@@ -21,8 +21,8 @@ function setSocketListeners(socket) {
     handleDisconnection();
   });
 
-  socket.on("nextRaceDisplay", (nextSession) => {
-    displayNextRaceData(nextSession);
+  socket.on("nextRaceDisplay", (nextSession, isRaceRunning) => {
+    displayNextRaceData(nextSession, isRaceRunning);
   });
 }
 
@@ -31,9 +31,10 @@ const nextRace = document.querySelector(".next-race");
 const sessionTable = document.querySelector("table");
 const tableBody = document.querySelector("tbody");
 const noRaceMsg = document.querySelector(".no-race-msg");
+const paddockMsg = document.querySelector(".paddock-msg");
 const raceIdEl = document.querySelector(".race-id");
 
-function displayNextRaceData(nextSession) {
+function displayNextRaceData(nextSession, isRaceRunning) {
   tableBody.replaceChildren();
   if (!nextSession || !nextSession.drivers) {
     noRaceMsg.classList.remove("hidden");
@@ -43,6 +44,13 @@ function displayNextRaceData(nextSession) {
   noRaceMsg.classList.add("hidden");
   nextRace.classList.remove("hidden");
   raceIdEl.textContent = nextSession.id;
+
+  // Show paddock message only when there is no active race session
+  if (isRaceRunning) {
+    paddockMsg.classList.add("hidden");
+  } else {
+    paddockMsg.classList.remove("hidden");
+  }
 
   const drivers = nextSession.drivers.filter((driver) => driver.name !== "");
 

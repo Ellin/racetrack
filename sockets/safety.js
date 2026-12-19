@@ -87,6 +87,11 @@ export function registerSafetyHandlers() {
 
       observerNamespace.emit("sessionEnded");
       safetyNamespace.emit("sessionEnded", getNextSession());
+      nextRaceNamespace.emit(
+        "nextRaceDisplay",
+        getNextSession(),
+        isRaceRunning(),
+      );
 
       setEndTime(null);
       persist();
@@ -125,7 +130,7 @@ function startRace() {
 
   observerNamespace.emit("raceRunning", getCurrentSession()?.drivers);
   leaderboardNamespace.emit("startRace", getCurrentDrivers());
-  nextRaceNamespace.emit("nextRaceDisplay", getNextSession());
+  nextRaceNamespace.emit("nextRaceDisplay", getNextSession(), isRaceRunning());
   startCountdown();
   persist();
 }

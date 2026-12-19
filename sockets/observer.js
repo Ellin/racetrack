@@ -16,7 +16,6 @@ export function registerObserverHandlers() {
         console.log("Error: Can't log laps. No active race session.");
         return;
       }
-      console.log(`New lap: car ${carId}`);
       updateFastestTime(Number(carId), Date.now());
       persist();
       leaderboardNamespace.emit("lap", getCurrentDrivers());
