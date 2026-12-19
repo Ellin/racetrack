@@ -12,6 +12,12 @@
 
 ---
 
+## 19. Final README accuracy review
+
+- **Asked:** Review the final README against the source requirements and implementation, including the home page route, polling wording, design decisions link and AI addition documentation.
+- **Kept:** Documented `/` for localhost and the bare ngrok URL, kept the home page only in the bonus section rather than the interface/access-key table, clarified that interfaces do not poll for race data while Socket.IO may use long-polling internally as a transport, linked `DESIGN_DECISIONS.md`, fixed the Contents anchor and race-session queue wording, and kept the podium/race-history who/why/how section.
+- **Changed or rejected:** Rejected adding the home page to the interfaces/access-key table because it is not a persona-based interface or a real-time client. Rejected forcing WebSocket-only transports because the requirement targets application-level polling.
+
 ## 18. Format DESIGN_DECISIONS.md
 
 - **Asked:** Create a formatted design decisions documentation file from provided bullet point notes.
