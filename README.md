@@ -128,7 +128,7 @@ Append an interface route to the forwarding address, for example `https://your-u
 
 ## Interfaces and access keys
 
-Employee interfaces ask for an access key **before** a real-time connection is established. Enter the key for that interface; an incorrect key waits 500 ms, shows an error message and lets you try again. Public displays do not need a key. Every public display has a **Fullscreen** button.
+Employee interfaces ask for an access key **before** a real-time connection is established. Enter the key for that interface. An incorrect key waits 500 ms, shows an error message and lets you try again. Public displays do not need a key. Every public display has a **Fullscreen** button.
 
 | Interface                  | Persona           | Route               | Access key variable |
 | -------------------------- | ----------------- | ------------------- | ------------------- |
@@ -143,7 +143,6 @@ Employee interfaces ask for an access key **before** a real-time connection is e
 | Podium (AI addition)       | Guest             | `/podium`           | None                |
 | Race History (AI addition) | Guest             | `/race-history`     | None                |
 
-
 ## User guide
 
 The following numbered steps describe each workflow.
@@ -156,15 +155,14 @@ Open `/` to see a button for every interface, grouped into Employee, Public and 
    <img src="./screenshots/home.png" width="650" alt="screenshot of home page">
 </div>
 
-
 ### Receptionist: configure upcoming races
 
 1. Open `/front-desk` and enter the receptionist key.
-2. Click **Create race** to add an upcoming session.
+2. Click **+ Add new race** to add an upcoming session.
 3. Select a session with **Edit drivers**.
-4. Click **Add new driver**, enter a name, and confirm. Drivers are assigned a car number automatically.
+4. Click **+ Add new driver**, enter a name, and confirm. Drivers are assigned a car number automatically.
 5. To change a driver's car, click **Edit** on their row, choose a car number from 1 to 8, and save. Driver names and car numbers must be unique within a session.
-6. Click **Save changes** to apply edited names or car numbers. **Delete** removes a driver or a whole session.
+6. Click **Save all changes** to apply edited names or car numbers. **Delete** removes a driver or a whole session.
 
 ### Safety Official: run a race
 
@@ -218,7 +216,7 @@ The saved state contains:
 - race ID counters
 - completed-race results used by the podium and race-history displays
 
-If the server restarts while a race is running, its countdown resumes from the saved end time; if the timer expired while the server was down, the race returns in Finish mode. A missing or corrupt file starts the server with a fresh state.
+If the server restarts while a race is running, its countdown resumes from the saved end time. If the timer expired while the server was down, the race returns in Finish mode. A missing or corrupt file starts the server with a fresh state.
 
 To reset everything, stop the server and delete the state file:
 
