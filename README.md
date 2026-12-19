@@ -2,7 +2,7 @@
 
 A real-time race control and information system for a local racetrack. Employees configure race sessions, control race safety modes and record lap times. Spectators and drivers see live lap times, countdowns, flags, the next race, and completed-race results.
 
-The system is a Node.js server using Express and Socket.IO. It is an MVP: up to eight drivers per race, ten-minute sessions, and all updates are pushed to browsers in real time without polling.
+The system is a Node.js server using Express and Socket.IO. Each race session supports up to eight drivers and lasts ten minutes, shortened to one minute with `npm run dev`. The project implements the required MVP workflows, with persistence and podium/race history added as extras. Interfaces do not poll an API for updates; race data is pushed to browsers as real-time Socket.IO messages.
 
 ![Screenshot of interfaces](./screenshots/interfaces.png)
 
@@ -15,8 +15,9 @@ The system is a Node.js server using Express and Socket.IO. It is an MVP: up to 
 - [Interfaces and access keys](#interfaces-and-access-keys)
 - [User guide](#user-guide)
 - [How the system works](#how-the-system-works)
+- [Design decisions](#design-decisions)
 - [Saved state and resetting](#saved-state-and-resetting)
-- [Extra requirements implemented](#extra-requirements-implemented)
+- [Extra requirements and bonuses implemented](#extra-requirements-and-bonuses-implemented)
 - [AI addition: podium and race history](#ai-addition-podium-and-race-history)
 - [Contributing](#contributing)
 
@@ -88,11 +89,13 @@ The server listens on port 3000. To use the 1-minute dev timer:
 npm run dev
 ```
 
-Both commands load `.env` if it exists. If the required keys are missing, the server prints the missing variable names and exits. Open the interfaces at `http://localhost:3000/<route>`. Each route is listed below.
+Both commands load `.env` if it exists. If the required keys are missing, the server prints the missing variable names and exits. Open `http://localhost:3000/` for the home page, or append an interface route from the [table below](#interfaces-and-access-keys).
 
 ## Access from other devices with ngrok
 
 [ngrok](https://ngrok.com) gives your local server a public https address, so you can open the interfaces from devices on other networks, such as a phone on mobile data.
+
+Open the forwarding URL itself for the home page, or append an interface route, for example `https://your-url.ngrok-free.app/front-desk`.
 
 ### One-time setup
 
@@ -124,15 +127,14 @@ Keep your authtoken private and never commit it to Git.
 
 Keep both terminals open while using the app. The app can now be accessed from multiple devices across multiple networks using the URL provided by ngrok. To stop, press `Ctrl+C` in each.
 
-Append an interface route to the forwarding address, for example `https://your-url.ngrok-free.app/leader-board`.
-
 ## Interfaces and access keys
 
 Employee interfaces ask for an access key **before** a real-time connection is established. Enter the key for that interface. An incorrect key waits 500 ms, shows an error message and lets you try again. Public displays do not need a key. Every public display has a **Fullscreen** button.
 
+Open the interfaces at `http://localhost:3000/<route>`.
+
 | Interface                  | Persona           | Route               | Access key variable |
 | -------------------------- | ----------------- | ------------------- | ------------------- |
-| Home screen                | Tester            | `/`                 | None                |
 | Front Desk                 | Receptionist      | `/front-desk`       | `RECEPTIONIST_KEY`  |
 | Race Control               | Safety Official   | `/race-control`     | `SAFETY_KEY`        |
 | Lap-line Tracker           | Lap-line Observer | `/lap-line-tracker` | `OBSERVER_KEY`      |
@@ -146,14 +148,6 @@ Employee interfaces ask for an access key **before** a real-time connection is e
 ## User guide
 
 The following numbered steps describe each workflow.
-
-### Home screen
-
-Open `/` to see a button for every interface, grouped into Employee, Public and AI additions. Each button opens its interface in a new tab, so testers do not need to type the URLs manually. Employee interfaces still ask for their access key after opening.
-
-<div align="center">
-   <img src="./screenshots/home.png" width="650" alt="screenshot of home page">
-</div>
 
 ### Receptionist: configure upcoming races
 
@@ -194,14 +188,18 @@ Use each display's **Fullscreen** button when showing it on a large monitor.
 
 ## How the system works
 
-- The server is Node.js with Express for routes and static files, and Socket.IO namespaced per interface for real-time messages. Browsers do not poll.
+- The server is Node.js with Express for routes and static files, and Socket.IO namespaced per interface for real-time messages. The interfaces do not poll the server for race data. Each race interface establishes a Socket.IO connection and receives all state changes, countdown updates, and lap events as real-time messages. [Socket.IO](https://socket.io/docs/v4/how-it-works/#upgrade-mechanism) may use HTTP long-polling internally during its default connection handshake and as a transport fallback; the application itself makes no polling API calls.
 - Employee namespaces authenticate with their key before connecting. Public namespaces are open.
-- Race state lives on the server and is broadcast to every connected display when it changes, including mode changes, countdown updates and lap events.
+- Race state lives on the server and is pushed to the relevant connected interfaces when it changes, including mode changes, countdown updates and lap events.
 - A session has up to eight drivers. Drivers are tracked by car number during the race. The car number appears on lap times.
 - The winner is the driver with the fastest recorded lap, not the most laps.
 - The countdown lasts 10 minutes, or 1 minute under `npm run dev`. When it reaches zero the race enters Finish mode.
 - The first time a car crosses the lap line, its lap counter becomes 1 and timing starts. Subsequent crossings compute lap times and update the fastest lap.
-- Finished sessions are removed from the upcoming queue. The Safety Official's End session action moves the next session into place.
+- When a race starts, the next session in the sessions queue is removed and stored as the current session.
+
+## Design decisions
+
+The main design decisions and their rationale are recorded in [DESIGN_DECISIONS.md](DESIGN_DECISIONS.md).
 
 ## Saved state and resetting
 
@@ -226,10 +224,20 @@ rm data.json
 
 The next start creates a fresh file. No command-line flag is needed.
 
-## Extra requirements implemented
+## Extra requirements and bonuses implemented
 
 - **Persist data:** `data.json` restores the session queue, live race data, race IDs and completed-race results after a restart. See [Saved state and resetting](#saved-state-and-resetting).
-- **Receptionist selects cars:** drivers are automatically assigned a car when added, then the receptionist can edit the car number from the Front Desk before saving. Names and car numbers must remain unique within the session.
+- **Receptionist selects cars:** Drivers are automatically assigned a car when added, then the receptionist can edit the car number from the Front Desk before saving. Names and car numbers must remain unique within the session.
+- **Home page:** All interfaces can be easily launched from the home page on the `/` route.
+- **Race flag on race-control interface**: A live updating race flag on the race-control interface allows the safety officer to keep track of the current race mode at every stage of the race.
+
+### Home screen
+
+Open `/` to see a button for every interface, grouped into Employee, Public and AI additions. Each button opens its interface in a new tab, so testers do not need to type the URLs manually. Employee interfaces still ask for their access key after opening.
+
+<div align="center">
+   <img src="./screenshots/home.png" width="650" alt="screenshot of home page">
+</div>
 
 ## AI addition: podium and race history
 
